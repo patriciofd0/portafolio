@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Patricio Farías, ingeniero constructor: obra, oficina técnica y coordinación BIM, con objetos paramétricos GDL, apps a medida y datos e IA para optimizar procesos constructivos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Patricio Farías · Ingeniero Constructor">
+<meta property="og:description" content="Obra, oficina técnica y coordinación BIM, con datos e IA para optimizar procesos constructivos.">
+<meta property="og:image" content="img/full/vivienda.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F1EEE7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231A2027%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Arial Narrow,Arial%27 font-weight=%27700%27 font-size=%2728%27 fill=%27%23F1EEE7%27 text-anchor=%27middle%27%3EPF%3C/text%3E%3C/svg%3E">
+<title>Patricio Farías · Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/full/vivienda-sm.avif 960w, img/full/vivienda.avif 1920w" imagesizes="(max-width:900px) 92vw, 60vw">
+<style>
+/* MUNDO: la lámina de construcción. Papel bond, tinta de plotter, rojo de revisión.
+   Firma: ejes con burbujas sobre el render, cajetín con los datos, escala gráfica como indicador de pasos,
+   trayectoria como cuadro de revisiones. Tema claro porque se lee en oficina, de día, como un plano.
+   Tipos: Barlow Condensed (rotulación técnica) + Barlow; IBM Plex Mono solo para código y medidas.
+   Movimiento: un momento propio (el plotter dibuja la portada al cargar) + las secuencias de cada proyecto. */
+:root{color-scheme:light;--bg:#F1EEE7;--bg2:#E8E4DB;--ink:#1A2027;--soft:#545A61;--line:rgba(26,32,39,.16);--line2:rgba(26,32,39,.55);--acc:#A8321A;--scr:#16191C;
+--disp:"Barlow Condensed","Arial Narrow",sans-serif;--sans:Barlow,"Helvetica Neue",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);--ease:var(--ease-out);--pad:max(4vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-tap-highlight-color:transparent;scrollbar-color:#aaa498 var(--bg);caret-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acc);color:#fff}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#b9b3a7;border:3px solid var(--bg);border-radius:8px}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto}
+.band{padding:clamp(104px,11vw,168px) var(--pad) clamp(72px,8vw,120px)}
+h1,h2,.disp{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:-.005em;line-height:.92;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,6vw,88px);margin-bottom:28px}
+h1 .l,h2 .l,.seq-t em{font-weight:300;font-style:normal}
+h3{font-size:19px;font-weight:600;line-height:1.3;margin:0}
+p{margin:0 0 14px;max-width:66ch}
+.lead{font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:44ch}
+.soft{color:var(--soft)}
+.lbl{font-size:14px;color:var(--soft)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* cabecera */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;height:68px;padding:0 var(--pad);background:var(--bg);transition:box-shadow .3s var(--ease-out)}
+header.solid{box-shadow:0 1px 0 var(--line2)}
+.brand{font-family:var(--disp);font-weight:600;font-size:22px;text-transform:uppercase;text-decoration:none;line-height:1;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--sans);text-transform:none;font-weight:400;font-size:13.5px;color:var(--soft);letter-spacing:0;margin-top:3px}
+header nav{margin:0 auto;display:flex;gap:32px;font-size:15.5px}
+header nav a{text-decoration:none;color:var(--soft);padding:12px 0;background:linear-gradient(var(--acc),var(--acc)) 0 calc(100% - 7px)/0 1.5px no-repeat;transition:color .2s,background-size .25s var(--ease-out)}
+.btn,.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:3px;background:var(--ink);color:var(--bg);font:600 15.5px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .16s var(--ease-out),background-color .2s}
+.btn svg,.pill svg{width:16px;height:16px;flex:none}
+.tlink{display:inline-flex;align-items:center;min-height:46px;font-weight:600;text-decoration:underline;text-decoration-color:var(--line2)}
+.mbtn{display:none;flex:none;width:46px;height:46px;border-radius:3px;border:1.25px solid var(--line2);background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0}
+.mbtn i{display:block;width:18px;height:1.75px;background:var(--ink);transition:transform .25s var(--ease-out)}
+header.open .mbtn i:first-child{transform:translateY(4px) rotate(45deg)}header.open .mbtn i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* portada */
+.hero{padding:92px var(--pad) 36px;min-height:100vh;min-height:100svh;display:flex}
+.hero-in{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);max-width:1520px;margin:0 auto;width:100%}
+.vp{position:relative;margin:0;padding:40px 0 0 40px;display:flex}
+.shot{position:relative;flex:1;overflow:hidden;background:var(--bg2);min-height:340px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ax{position:absolute;inset:0;pointer-events:none}
+.bub{position:absolute;width:30px;height:30px;border:1.25px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13.5px var(--sans);background:var(--bg);z-index:2}
+.ax-x .bub{top:0;left:calc(40px + (100% - 40px)*var(--p));margin-left:-15px}
+.ax-y .bub{left:0;top:calc(40px + (100% - 40px)*var(--p));margin-top:-15px}
+.axv,.axh{position:absolute;z-index:1;--dd:rgba(26,32,39,.5)}
+.axv{top:30px;bottom:0;width:1px;left:calc(40px + (100% - 40px)*var(--p));background:repeating-linear-gradient(to bottom,var(--dd) 0 16px,transparent 16px 20px,var(--dd) 20px 22px,transparent 22px 26px)}
+.axh{left:30px;right:0;height:1px;top:calc(40px + (100% - 40px)*var(--p));background:repeating-linear-gradient(to right,var(--dd) 0 16px,transparent 16px 20px,var(--dd) 20px 22px,transparent 22px 26px)}
+.shot~.ax .axv,.shot~.ax .axh{--dd:rgba(255,255,255,.55);mix-blend-mode:normal}
+.hero-txt{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding-top:40px}
+.hero h1{font-size:clamp(56px,6.4vw,96px);line-height:.9}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:block}
+.hero .lead{margin-top:22px}
+.cajetin{margin:0;border:1.25px solid var(--ink);font-size:15px}
+.cajetin div{display:grid;grid-template-columns:104px minmax(0,1fr);border-bottom:1px solid var(--line2)}
+.cajetin div:last-child{border-bottom:0}
+.cajetin dt{padding:9px 12px;border-right:1px solid var(--line2);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);display:flex;align-items:center}
+.cajetin dd{margin:0;padding:9px 14px;line-height:1.35}
+.acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:18px}
+/* el momento propio: el plotter dibuja la portada */
+.js .shot{clip-path:inset(0 0 100% 0)}
+.js .axv{transform:scaleY(0);transform-origin:top}.js .axh{transform:scaleX(0);transform-origin:left}
+.js .bub{opacity:0;scale:.8}
+.js .hero h1 .ln>span{transform:translateY(105%)}
+.js .hero .lead,.js .cajetin,.js .acts{opacity:0;transform:translateY(10px)}
+.ready .shot{clip-path:inset(0);transition:clip-path 1.15s var(--ease-io) .15s}
+.ready .axv,.ready .axh{transform:none;transition:transform .9s var(--ease-out) calc(.5s + var(--d,0s))}
+.ready .bub{opacity:1;scale:1;transition:opacity .3s var(--ease-out) calc(.35s + var(--d,0s)),scale .45s var(--ease-out) calc(.35s + var(--d,0s))}
+.ready .hero h1 .ln>span{transform:none;transition:transform .85s var(--ease-out) var(--d,.2s)}
+.ready .hero .lead,.ready .cajetin,.ready .acts{opacity:1;transform:none;transition:opacity .5s var(--ease-out) var(--d,.6s),transform .6s var(--ease-out) var(--d,.6s)}
+
+/* perfil */
+.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.profile h2{margin:0}
+.datos{margin:34px 0 0;border-top:1.25px solid var(--ink)}
+.datos div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.datos dt{font-weight:600}.datos dd{margin:0;color:var(--soft)}
+
+/* secuencia */
+.seq[hidden]{display:none}
+.seq{position:relative;background:var(--bg2)}
+.seq-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:clamp(16px,3vw,48px);padding:96px var(--pad) 84px}
+.seq-txt{max-width:460px}
+.seq-t{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:clamp(42px,5vw,76px);line-height:.92;margin:0 0 20px}
+.seq-t em{display:block}
+.seq-txt p{color:var(--soft);min-height:5.2em}
+.seq-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:24px;border:1.25px solid var(--ink)}
+.seq-steps span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;font-weight:600;padding:7px 10px;border-right:1px solid var(--ink);color:var(--soft);transition:color .25s,background-color .25s}
+.seq-steps span:last-child{border-right:0}
+.seq-steps span.on{background:var(--ink);color:var(--bg)}
+.seq-img{position:relative;height:100%;max-height:78vh}
+.seq-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out);filter:drop-shadow(0 24px 30px rgba(26,32,39,.22))}
+.seq-img img.on,.seq-img img.under{opacity:1;transform:none}
+.seq-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:30px;display:flex;align-items:center;gap:18px}
+.seq-bar i{flex:1;height:1px;background:var(--line2);position:relative}
+.seq-bar b{position:absolute;inset:-1px auto -1px 0;width:0;background:var(--acc)}
+.swap{transition:opacity .2s var(--ease-out),transform .3s var(--ease-out)}
+.swap.out{opacity:0;transform:translateY(8px)}
+@media(max-width:800px){.seq-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;padding-top:88px}.seq-img{max-height:none}.seq-txt p{min-height:0}.seq-bar .lbl:first-child{display:none}}
+
+/* secciones de proceso (cenefa y GDL) */
+.gdl{position:relative;background:var(--bg)}
+.gdl-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);align-items:center;gap:clamp(16px,4vw,64px);padding:92px var(--pad) 56px}
+.gdl-txt{max-width:460px}
+.gdl-txt p{color:var(--soft);min-height:6.4em}
+.bridge{display:block;margin-top:26px;padding:14px 16px;border:1.25px solid var(--ink);border-radius:3px;text-decoration:none;font-size:15.5px;line-height:1.35;transition:background-color .2s,opacity .4s var(--ease-out),transform .4s var(--ease-out);opacity:0;transform:translateY(8px);pointer-events:none}
+.bridge span{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:4px}
+.bridge b{color:var(--acc);margin-left:4px}
+.gdl.last .bridge{opacity:1;transform:none;pointer-events:auto}
+.win{position:relative;height:min(74vh,700px);border-radius:6px;background:var(--scr);color:#eceef0;--soft:#a3a9af;--line:rgba(255,255,255,.14);box-shadow:0 30px 60px -24px rgba(26,32,39,.45),0 2px 6px rgba(26,32,39,.14);overflow:hidden}
+.win-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#24282c;font-size:12.5px;color:var(--soft)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#4a5056}
+.win-bar span{margin-left:10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-bar b{font-weight:600;color:#fff;font-size:12px;background:var(--acc);padding:1px 8px;border-radius:2px;white-space:nowrap}
+.win-body{position:absolute;inset:34px 0 0;overflow:hidden}
+.gv{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s var(--ease-out),visibility 0s .5s}
+.gv.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease-out)}
+.gv img{width:100%;height:100%;object-fit:contain;background:#dfe5ee}
+.gv1 img,.gv3 img{background:#1e1f21}
+.gv0 img{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease-io)}
+.gv0.on img{clip-path:inset(0)}
+.scan{position:absolute;left:0;right:0;height:1.5px;background:var(--acc);top:100%;opacity:0}
+.gv0.on .scan{animation:scan 1.1s var(--ease-io) forwards}
+@keyframes scan{0%{top:100%;opacity:1}90%{opacity:1}100%{top:0;opacity:0}}
+.gv1 img{transform:scale(1.03);transition:transform 1s var(--ease-out)}.gv1.on img{transform:none}
+.hl{position:absolute;border:2px solid var(--acc);border-radius:2px;opacity:0;transform:scale(1.04);transition:opacity .4s var(--ease-out),transform .5s var(--ease-out)}
+.hl em{position:absolute;left:-2px;top:-25px;font-style:normal;font-size:12px;font-weight:600;background:var(--acc);color:#fff;padding:2px 8px;border-radius:2px;white-space:nowrap}
+.gv1.on .hl{opacity:1;transform:none}
+.gv1.on .hl:nth-of-type(1){transition-delay:.4s}.gv1.on .hl:nth-of-type(2){transition-delay:.75s}.gv1.on .hl:nth-of-type(3){transition-delay:1.05s}
+.code{margin:0;height:100%;overflow:hidden;padding:18px 20px;font:13.5px/1.62 var(--mono);color:#d6d8da;background:var(--scr);counter-reset:ln}
+.code .ln{display:block;white-space:pre;opacity:0;transition:opacity .2s}
+.code .ln.on{opacity:1}
+.code .ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.4em;margin-right:1em;text-align:right;color:#5d646b}
+.code .ln.cur::after{content:"";display:inline-block;width:8px;height:1.1em;vertical-align:-.2em;background:var(--acc);margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.k{color:#8db6f0}.st{color:#9dd3a3}.nu{color:#f0a37f}.cm{color:#7d858c}
+.gv3 img.dim{position:absolute;inset:0;opacity:.14;filter:blur(1px)}
+.cub{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3vw,40px)}
+.cub strong{display:block;font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
+.cub .big strong{font-size:clamp(60px,8vw,120px);color:#fff}
+.cub span{font-size:14px;color:var(--soft)}
+.cub .sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+.cub .sm strong{font-size:clamp(22px,2.4vw,34px)}
+.cnf{background:var(--bg)}
+.cv img.pl{background:#fff;object-fit:contain}
+.cv img.cd{background:#25282c;object-fit:cover;object-position:top left}
+.cv-new .wipe{position:absolute;inset:0;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease-io)}
+.cv-new .wipe img{position:absolute;inset:0;width:100%;height:100%}
+.cv-new.on .wipe{clip-path:inset(0 0 0 0)}
+.wline{position:absolute;top:0;bottom:0;left:0;width:1.5px;background:var(--acc);opacity:0}
+.cv-new.on .wline{animation:wl 1s var(--ease-io) forwards}
+@keyframes wl{0%{left:0;opacity:1}92%{opacity:1}100%{left:100%;opacity:0}}
+.tagx{position:absolute;right:12px;top:12px;font-size:12.5px;font-weight:600;background:var(--ink);color:#fff;padding:4px 10px;border-radius:2px}
+.cv-new .tagx{background:var(--acc)}
+.cv-mod img{object-fit:cover;transform:scale(1.12);transition:transform 2.4s var(--ease-out)}
+.cv-mod.on img{transform:scale(1)}
+.cv.on .hl{opacity:1;transform:none}
+.cv.on .hl:nth-of-type(1){transition-delay:.3s}.cv.on .hl:nth-of-type(2){transition-delay:.6s}.cv.on .hl:nth-of-type(3){transition-delay:.9s}
+.delta{margin-top:20px;border-top:1.25px solid var(--ink)}
+.delta div{display:grid;grid-template-columns:minmax(0,1fr) auto auto 64px;align-items:baseline;gap:6px;padding:9px 0;border-bottom:1px solid var(--line)}
+.delta span{font-size:14px;color:var(--soft)}
+.delta b{font-family:var(--mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;transition:color .3s}
+.delta i{font-style:normal;font-size:13px;color:var(--soft)}
+.delta em{font-style:normal;font-family:var(--mono);font-size:13px;font-weight:500;color:var(--acc);text-align:right;opacity:0;transform:translateX(-6px);transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+.cnf.mod .delta b{color:var(--acc)}
+.cnf.mod .delta em{opacity:1;transform:none}
+
+/* proyectos */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.head h2{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:4px 22px}
+.filters button{font:inherit;font-size:15.5px;min-height:44px;padding:0;border:0;background:none;color:var(--soft);cursor:pointer;box-shadow:inset 0 -2px 0 transparent;transition:color .2s,box-shadow .2s}
+.filters button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 28px;margin-top:48px;grid-auto-flow:dense}
+.card{all:unset;box-sizing:border-box;grid-column:span 2;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s var(--ease-out)}
+.card[hidden]{display:none}
+.grid.all .card:first-child{grid-column:span 4;grid-row:span 2}
+.grid.all .card:first-child .ph{flex:1;aspect-ratio:auto;min-height:420px}
+.grid.all .card:first-child h3{font-size:30px}
+.card .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg2);outline:1px solid var(--line);outline-offset:-1px}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
+.card .ph img.fit{object-fit:contain;padding:12px;background:#fff}
+.card .ph svg{position:absolute;inset:0;margin:auto;width:56px;height:56px;color:var(--acc)}
+.bw{position:absolute;inset:0 0 auto;height:22px;background:#e2ded5;display:flex;align-items:center;gap:5px;padding:0 9px;z-index:1}.bw i{width:7px;height:7px;border-radius:50%;background:#b8b2a6}.bw span{margin-left:8px;font-size:11.5px;color:#4a4740;background:#fff;border-radius:3px;padding:0 10px;line-height:15px}
+.card .ph .bw~picture img{position:absolute;top:22px;height:calc(100% - 22px);object-position:top}
+.card .ph .vbadge{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border-radius:2px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600}
+.card .ph .vbadge svg{position:static;inset:auto;margin:0;width:12px;height:12px;color:#fff}
+.card .meta{padding:16px 0 0}
+.card h3{background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;display:inline;transition:background-size .3s var(--ease-out)}
+.card .meta .lbl{display:block;margin-top:6px}
+.card .meta p{color:var(--soft);font-size:15.5px;margin:8px 0 0}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:6px}
+
+/* áreas como notas generales */
+.notas{margin-top:48px;border-top:1.25px solid var(--ink)}
+.nota{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line2)}
+.nota h3{font-family:var(--disp);font-size:clamp(28px,2.8vw,38px);font-weight:600;text-transform:uppercase;line-height:1}
+.nota ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px}
+.nota li{font-size:15.5px;color:var(--soft);padding-top:10px;border-top:1px solid var(--line)}
+
+/* trayectoria como cuadro de revisiones */
+.rev{width:100%;border-collapse:collapse;margin-top:40px;font-size:15.5px}
+.rev th{text-align:left;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:10px 16px 10px 0;border-top:1.25px solid var(--ink);border-bottom:1.25px solid var(--ink)}
+.rev td{padding:22px 16px 22px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+.rev .yr{font-family:var(--mono);font-size:14.5px;white-space:nowrap;width:150px}
+.rev td h3{font-size:18px}
+.rev td span{color:var(--soft);font-size:15px}
+.rev td:last-child{color:var(--soft);max-width:52ch}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.two h2{font-size:clamp(40px,4.6vw,64px)}
+.edu{list-style:none;margin:8px 0 0;padding:0;border-top:1.25px solid var(--ink)}
+.edu li{padding:16px 0;border-bottom:1px solid var(--line)}
+.edu span{display:block;color:var(--soft);font-size:15.5px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;border-top:1.25px solid var(--ink)}
+.tools span{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+/* contacto */
+.contact{background:var(--ink);color:var(--bg);--soft:#a9afb5;--line:rgba(241,238,231,.18);--line2:rgba(241,238,231,.4)}
+.contact ::selection{background:var(--bg);color:var(--ink)}
+.contact h2{font-size:clamp(52px,8vw,120px)}
+.contact .lead{color:var(--soft)}
+.links{margin-top:48px;border-top:1px solid var(--line2)}
+.links a{display:grid;grid-template-columns:140px minmax(0,1fr) 28px;align-items:center;gap:16px;padding:26px 0;border-bottom:1px solid var(--line2);text-decoration:none;font-size:clamp(20px,2.4vw,30px);overflow-wrap:anywhere;transition:color .2s}
+.links a span{font-size:14px;color:var(--soft)}
+.links a svg{width:24px;height:24px;transition:transform .25s var(--ease-out)}
+footer{padding:22px var(--pad);font-size:14px;color:#a9afb5;background:var(--ink);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(241,238,231,.18)}
+
+/* diálogo */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1100px,94vw);max-height:92vh;border-radius:4px;overflow:auto;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(22,25,28,.78)}
+dialog[open]{animation:pop .25s var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.dimg{position:relative;aspect-ratio:16/9;background:#111}
+.dimg img{width:100%;height:100%;object-fit:contain;transition:opacity .25s}
+.dimg img.ld{opacity:0}
+.dimg iframe,.dimg video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.dimg video{object-fit:contain}
+.strip .vth{position:relative}.strip .vth::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:14px;margin:-7px 0 0 -5px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%);filter:drop-shadow(0 1px 2px #000)}
+.nv{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(241,238,231,.92);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .16s var(--ease-out)}
+.nv svg,.x svg{width:20px;height:20px}
+.pv{left:14px}.nx{right:14px}
+.nv[hidden],.cnt:empty{display:none}
+.cnt{position:absolute;left:14px;bottom:12px;font:12.5px var(--mono);color:#fff;background:rgba(22,25,28,.7);padding:3px 10px;border-radius:2px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 0;scroll-snap-type:x mandatory}
+.strip:empty{display:none}
+.strip button{all:unset;flex:none;width:96px;aspect-ratio:3/2;overflow:hidden;cursor:pointer;opacity:.5;transition:opacity .2s;scroll-snap-align:start;outline-offset:2px}
+.strip button[aria-current=true]{opacity:1;box-shadow:inset 0 -3px 0 var(--acc)}
+.strip button:focus-visible{outline:2px solid var(--acc)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.dbody{padding:24px 28px 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px}
+.dbody h3{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:34px!important;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{font-size:13.5px;border:1px solid var(--line2);padding:3px 10px;border-radius:2px;color:var(--soft)}
+.x{width:46px;height:46px;border-radius:3px;border:1.25px solid var(--line2);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+
+/* responsive */
+@media(max-width:1100px){header nav{display:none}.mbtn{display:flex}header .btn{margin-left:auto}
+header.open nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:4px var(--pad) 20px;background:var(--bg);box-shadow:0 1px 0 var(--line2)}
+header.open nav a{padding:14px 0;font-size:19px;border-bottom:1px solid var(--line);color:var(--ink);background:none}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.nota ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero{padding-top:84px}.hero-in{grid-template-columns:minmax(0,1fr);gap:24px}.vp{padding:32px 0 0 32px}.shot{flex:none;width:100%;aspect-ratio:4/3;min-height:0}
+.ax-x .bub{left:calc(32px + (100% - 32px)*var(--p))}.ax-y .bub{top:calc(32px + (100% - 32px)*var(--p))}.axv{left:calc(32px + (100% - 32px)*var(--p));top:26px}.axh{top:calc(32px + (100% - 32px)*var(--p));left:26px}.bub{width:26px;height:26px;font-size:12px;margin-left:-13px}.ax-y .bub{margin-left:0;margin-top:-13px}
+.hero-txt{padding-top:0}.hero h1{font-size:clamp(50px,13vw,80px)}.profile,.two{grid-template-columns:minmax(0,1fr)}.nota{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:800px){.gdl-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr);align-content:stretch;align-items:stretch;padding-top:84px;padding-bottom:24px;gap:14px}.gdl-txt p{min-height:0;font-size:15px}.win{height:100%;min-height:200px}.code{font-size:11.5px}.cub .sm{grid-template-columns:repeat(2,minmax(0,1fr))}.delta b{font-size:18px}.delta div{grid-template-columns:minmax(0,1fr) auto auto 52px}
+.rev thead{display:none}.rev,.rev tbody,.rev tr,.rev td{display:block;width:auto}.rev tr{padding:18px 0;border-bottom:1px solid var(--line2)}.rev tr:first-child{border-top:1.25px solid var(--ink)}.rev td{border:0;padding:2px 0}.rev td:last-child{margin-top:8px}
+.links a{grid-template-columns:minmax(0,1fr) 24px;gap:4px 12px}.links a span{grid-column:1/-1}.dbody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:44px}.card,.grid.all .card:first-child{grid-column:auto;grid-row:auto}.grid.all .card:first-child .ph{aspect-ratio:16/10;min-height:0;flex:none}.grid.all .card:first-child h3{font-size:22px}.nota ul,.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.datos div{grid-template-columns:minmax(0,1fr);gap:2px}.cajetin div{grid-template-columns:92px minmax(0,1fr)}.brand small{display:none}header .btn{padding:0 16px}}
+@media(max-width:800px){.gdl.mob{height:auto!important;padding:84px var(--pad) 8px}.gdl.mob .gdl-in{display:none}.mb{margin-bottom:72px}.mb>p{color:var(--soft);font-size:16px;line-height:1.5}.mb .win{height:auto;min-height:0;aspect-ratio:4/3.3;margin-top:18px}.mb .win.wcode{aspect-ratio:auto;height:400px}.mb .gv{transition:none}.mb .delta.mod b{color:var(--acc)}.mb .delta.mod em{opacity:1;transform:none}.mb .bridge{opacity:1;transform:none;pointer-events:auto;margin-top:14px}.mb .gv0 img{clip-path:none}.mb .scan{display:none}.mb .hl{opacity:1;transform:none}.cv-mod img{object-fit:contain;transform:none;background:#dfe5ee}}
+@media (hover:hover) and (pointer:fine){header nav a:hover{color:var(--ink);background-size:100% 1.5px}.btn:hover,.pill:hover{background:#2c343d}.tlink:hover{text-decoration-color:var(--acc)}.filters button:hover{color:var(--ink)}
+.card:hover{transform:translateY(-2px)}.card:hover .ph img{transform:scale(1.03)}.card:hover h3{background-size:100% 1.5px}
+.strip button:hover{opacity:1}.links a:hover svg{transform:translate(3px,-3px)}.bridge:hover{background:var(--bg2)}.nv:hover{background:#fff}.x:hover{border-color:var(--ink)}}
+.btn:active,.pill:active,.filters button:active,.card:active,.mbtn:active,.nv:active,.x:active,.links a:active{transform:scale(.97);transition-duration:.1s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+/* La Gloria (capa propia, se mantiene oscura) */
+
+/* La Gloria */
+/* Panimávida (capa estilo lámina) */
+#pn-ov{position:fixed;inset:0;z-index:60;overflow-y:auto;overflow-x:hidden;background:#F1EEE7;color:#1A2027;overscroll-behavior:contain;animation:lgIn .3s cubic-bezier(.23,1,.32,1) both}
+#pn-ov[hidden]{display:none}
+#pn-ov .pn-x{position:fixed;top:14px;right:18px;z-index:61;width:46px;height:46px;border-radius:3px;border:1.25px solid rgba(26,32,39,.55);background:#F1EEE7;color:#1A2027;cursor:pointer;display:grid;place-items:center}
+.pn-head{padding:18vh 6vw 8vh;max-width:1180px;margin:0 auto}
+.pn-head h2{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(46px,7vw,96px);line-height:.92;margin:0 0 20px;letter-spacing:-.005em}
+.pn-head h2 span{font-weight:300}
+.pn-head p{color:#545A61;max-width:58ch;font-size:clamp(17px,1.4vw,20px);margin:0}
+#pn-iso{position:relative;height:500vh;border-top:1.25px solid #1A2027}
+#pn-iso .pn-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;background:#F1EEE7}
+#pn-iso svg{width:min(98vw,1500px);height:auto;max-height:92vh;overflow:visible}
+.pn-cap{position:absolute;left:5vw;top:12vh;max-width:400px;background:#F1EEE7;border:1.25px solid #1A2027;padding:14px 18px;z-index:2}
+.pn-cap h3{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(26px,3vw,40px);line-height:1;margin:0 0 8px}
+.pn-cap p{font-size:15px;line-height:1.5;color:#545A61;margin:0}
+.pn-steps{position:absolute;right:5vw;top:12vh;display:grid;grid-auto-flow:column;border:1.25px solid #1A2027;z-index:2;background:#F1EEE7}
+.pn-steps i{width:44px;height:10px;position:relative;overflow:hidden;border-right:1px solid #1A2027}
+.pn-steps i:last-child{border-right:0}
+.pn-steps i b{position:absolute;inset:0;background:#1A2027;transform-origin:left;transform:scaleX(0)}
+.pn-lbl{font:600 10px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;fill:#1A2027}
+.pn-lblbg{fill:#F1EEE7;stroke:#1A2027;stroke-width:1}
+.pn-note{color:#545A61;font-size:14.5px;max-width:720px;margin:10vh auto 6vh;padding:0 6vw}
+.pn-foot{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 6vw 14vh}
+.pn-foot .pn-alt{background:none;color:#1A2027;border:1.25px solid #1A2027}
+@media(max-width:700px){#pn-iso svg{width:170vw!important;max-width:none!important;max-height:none!important;margin:14vh 0 0 -45vw;justify-self:start}.pn-cap{top:9vh;left:6vw;right:6vw;max-width:none}.pn-cap h3{font-size:26px}.pn-cap p{font-size:14px}.pn-steps{top:auto!important;bottom:6vh;left:6vw;right:auto!important}.pn-head{padding:14vh 6vw 6vh}}
+
+.lg-ov{position:fixed;inset:0;z-index:60;overflow-y:auto;overflow-x:hidden;background:var(--bg);overscroll-behavior:contain;animation:lgIn .5s var(--ease,ease) both}
+.lg-ov[hidden]{display:none}
+@keyframes lgIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.lg-x{position:fixed;top:16px;right:18px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:rgba(12,14,15,.75);color:#fff;font-size:24px;cursor:pointer;backdrop-filter:blur(6px)}
+.lg-foot{display:flex;gap:12px;justify-content:center;padding:0 5vw 14vh;flex-wrap:wrap}
+.lg-btn{border:0;border-radius:999px;padding:12px 22px;font:700 14px Archivo,sans-serif;background:var(--ink);color:var(--bg);cursor:pointer}
+.lg-btn.lg-alt{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.3)}
+body.lg-open{overflow:hidden}
+body.lg-light header .brand{color:#16201c}
+body.lg-light header nav a{color:#3c4742}
+#lg-gloria{--bg:#0c0e0f;--ink:#f1eee8;--soft:#a7a39b;--acc:#ff5a1f;--glow:#5ef2d6}
+#lg-gloria .cap{font-stretch:125%;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+#lg-gloria em{font-family:'Instrument Serif',serif;font-weight:400;text-transform:none;letter-spacing:0}
+#lg-gloria .intro{min-height:70vh;display:grid;place-content:center;text-align:center;padding:0 6vw;gap:18px}
+#lg-gloria .intro h1{font-size:clamp(30px,6vw,84px);line-height:.95}
+#lg-gloria .intro p{color:var(--soft);max-width:520px;margin:auto}
+#lg-gloria .tag{color:var(--acc);font-size:12px}
+#lg-gloria .hint{font-size:11px;color:var(--soft);margin-top:20px}
+#lg-gloria .lgsticky{position:relative}
+#lg-gloria .lgsticky .lgpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+#lg-gloria #lg-iso{height:500vh}
+#lg-gloria #lg-iso .lgpin{background:radial-gradient(120% 90% at 50% 40%,#fbfbfa 0%,#e9ece9 60%,#d9ddd9 100%);color:#16201c}
+#lg-gloria #lg-iso .lgpin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,236,200,.35),transparent 45%),radial-gradient(90% 80% at 50% 50%,transparent 55%,rgba(40,50,45,.22));mix-blend-mode:soft-light}
+#lg-gloria #lg-iso svg{width:min(96vw,1300px);height:auto;max-height:92vh;overflow:visible}
+@media(max-width:700px){#lg-gloria #lg-iso svg{width:170vw!important;max-width:none!important;max-height:none!important;margin:14vh 0 0 -45vw;justify-self:start}#lg-gloria .cap-box{top:9vh;left:6vw;right:6vw;max-width:none}#lg-gloria .cap-box h2{font-size:24px}#lg-gloria .cap-box p{font-size:13px}#lg-gloria .steps{top:auto!important;bottom:6vh;right:auto!important;left:6vw}#lg-gloria .lg-head{padding:16vh 6vw 8vh}#lg-gloria .frame{width:100vw;border-radius:0}#lg-gloria .ntitle{font-size:16px;top:5%}#lg-gloria .nlbls{gap:4vw;font-size:9px;bottom:4%}#lg-gloria .basec{padding:8vh 0}#lg-gloria .basec h2{padding:0 6vw}#lg-gloria .ba{border-radius:0;aspect-ratio:4/3}#lg-gloria .ba img{object-position:30% 50%}#lg-gloria .note{padding:0 6vw}}
+#lg-gloria .cap-box{position:absolute;left:5vw;top:13vh;max-width:380px}
+#lg-gloria .cap-box .lgn{font-size:12px;color:#0f8f78}
+#lg-gloria .cap-box h2{font-size:clamp(22px,3vw,40px);line-height:1;margin:.3em 0}
+#lg-gloria .cap-box p{font-size:14px;color:#55605b}
+#lg-gloria .steps{position:absolute;right:5vw;top:13vh;display:flex;gap:6px}
+#lg-gloria .steps i{width:34px;height:3px;background:rgba(0,0,0,.12);position:relative;overflow:hidden}
+#lg-gloria .steps i b{position:absolute;inset:0;background:#0f8f78;transform-origin:left;transform:scaleX(0)}
+#lg-gloria .lglbl{font:700 10px Archivo;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;fill:#16201c}
+#lg-gloria .lblbg{fill:#fff;stroke:#0f8f78;stroke-width:1}
+#lg-gloria #lg-noche{height:350vh}
+#lg-gloria #lg-noche .lgpin{background:#05070a}
+#lg-gloria .frame{position:relative;width:min(92vw,1400px);aspect-ratio:822/440;overflow:hidden;border-radius:4px}
+#lg-gloria .frame .cam{position:absolute;inset:0;transform-origin:56% 42%}
+#lg-gloria .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lg-gloria .frame svg{position:absolute;inset:0;width:100%;height:100%}
+#lg-gloria .ngrade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 70% at 60% 45%,rgba(10,30,60,.25),rgba(2,6,14,.85));mix-blend-mode:multiply}
+#lg-gloria .lgcorner{position:absolute;width:26px;height:26px;border:2px solid rgba(255,255,255,.85)}
+#lg-gloria .lgc1{left:16px;top:16px;border-right:0;border-bottom:0}
+#lg-gloria .lgc2{right:16px;top:16px;border-left:0;border-bottom:0}
+#lg-gloria .lgc3{left:16px;bottom:16px;border-right:0;border-top:0}
+#lg-gloria .lgc4{right:16px;bottom:16px;border-left:0;border-top:0}
+#lg-gloria .ntitle{position:absolute;top:8%;left:0;right:0;text-align:center;font-size:clamp(20px,3vw,42px);text-shadow:0 2px 14px #000}
+#lg-gloria .ntitle span{display:block;width:60px;height:2px;background:var(--glow);margin:10px auto 0}
+#lg-gloria .nlbls{position:absolute;bottom:7%;left:0;right:0;display:flex;justify-content:center;gap:6vw;font-size:12px}
+#lg-gloria .nlbls div{opacity:0;transform:translateY(10px);transition:.6s}
+#lg-gloria .nlbls div.lgon{opacity:1;transform:none}
+#lg-gloria .nlbls b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(22px,2.6vw,36px);color:var(--glow);text-transform:none;letter-spacing:0}
+#lg-gloria .basec{padding:12vh 5vw}
+#lg-gloria .basec h2{font-size:clamp(22px,3vw,40px);margin-bottom:18px}
+#lg-gloria .ba{position:relative;aspect-ratio:540/198;overflow:hidden;border-radius:4px;cursor:ew-resize;user-select:none;touch-action:pan-y}
+#lg-gloria .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lg-gloria .ba .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+#lg-gloria .ba .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.6)}
+#lg-gloria .ba .line::after{content:'⇆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+#lg-gloria .ba .lb{position:absolute;top:14px;font-size:11px;background:rgba(12,14,15,.7);padding:5px 9px}
+#lg-gloria .ba .l1{left:14px}
+#lg-gloria .ba .l2{right:14px;border-right:2px solid var(--acc)}
+#lg-gloria .note{color:var(--soft);font-size:13px;max-width:720px;margin-top:16px}
+#lg-gloria{background:var(--bg);color:var(--ink)}
+#lg-gloria .lg-head{padding:18vh 6vw 10vh;text-align:center;display:grid;gap:14px}
+#lg-gloria .lg-head h2{font-size:clamp(30px,5.5vw,80px);line-height:.95}
+#lg-gloria .lg-head p{color:var(--soft);max-width:520px;margin:auto}
+.lg-ov{background:#0c0e0f!important}
+/* carga */
+picture{display:contents}
+img[data-l]{opacity:0}
+:is(.ph,.shot,.seq-img,.win-body,.dimg,.layer,.frame,.ba):has(img[data-l]){background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:220% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{from{background-position:130% 0}to{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){:is(.ph,.shot,.seq-img,.win-body,.dimg,.layer,.frame,.ba){animation:none!important}}
+</style>
+</head>
+<body>
+<header id="top">
+<a class="brand" href="#inicio">Patricio Farías<small>Ingeniero Constructor</small></a>
+<nav aria-label="Secciones" id="mnav"><a href="#secuencia">Secuencia</a><a href="#cenefa">Modificación</a><a href="#gdl">GDL</a><a href="#proyectos">Proyectos</a><a href="#trayectoria">Trayectoria</a></nav>
+<a class="btn" href="#contacto">Contacto</a><button class="mbtn" id="mbtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><i></i><i></i></button>
+</header>
+
+<section class="hero" id="inicio" aria-label="Presentación">
+<div class="hero-in">
+<figure class="vp">
+<div class="shot"><picture><source type="image/avif" srcset="img/full/vivienda-sm.avif 960w, img/full/vivienda.avif 1920w" sizes="(max-width:900px) 92vw, 60vw"><img src="img/full/vivienda.webp" srcset="img/full/vivienda-sm.webp 960w, img/full/vivienda.webp 1920w" sizes="(max-width:900px) 92vw, 60vw" alt="Render de vivienda con energía solar" fetchpriority="high"></picture></div>
+<div class="ax ax-x" aria-hidden="true"><span class="bub" style="--p:.1;--d:0s">A</span><span class="bub" style="--p:.4;--d:.06s">B</span><span class="bub" style="--p:.7;--d:.12s">C</span><span class="bub" style="--p:.94;--d:.18s">D</span>
+<i class="axv" style="--p:.1;--d:0s"></i><i class="axv" style="--p:.4;--d:.07s"></i><i class="axv" style="--p:.7;--d:.14s"></i><i class="axv" style="--p:.94;--d:.21s"></i></div>
+<div class="ax ax-y" aria-hidden="true"><span class="bub" style="--p:.16;--d:.1s">1</span><span class="bub" style="--p:.55;--d:.16s">2</span><span class="bub" style="--p:.9;--d:.22s">3</span>
+<i class="axh" style="--p:.16;--d:.1s"></i><i class="axh" style="--p:.55;--d:.18s"></i><i class="axh" style="--p:.9;--d:.26s"></i></div>
+</figure>
+<div class="hero-txt">
+<div><h1><span class="ln" style="--d:.25s"><span>Construir</span></span><span class="ln l" style="--d:.34s"><span>con precisión.</span></span></h1>
+<p class="lead">Obra, oficina técnica y coordinación BIM, con datos e IA para optimizar procesos constructivos.</p></div>
+<div>
+<dl class="cajetin" style="--d:.7s">
+<div><dt>Profesional</dt><dd>José Patricio Farías Díaz</dd></div>
+<div><dt>Título</dt><dd>Ingeniero Constructor · Dibujante Arquitectónico y Estructural</dd></div>
+<div><dt>Hoy</dt><dd>Modelador BIM Obras Civiles en Constructora Interhaus</dd></div>
+<div><dt>Base</dt><dd>Santiago, Chile</dd></div>
+</dl>
+<div class="acts" style="--d:.8s"><a class="btn" href="#proyectos">Ver proyectos<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a><a class="tlink" href="#contacto">Escribirme</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="perfil" style="padding-top:clamp(72px,8vw,120px)"><div class="wrap profile">
+<h2>Coordinar, <span class="l">modelar y construir.</span></h2>
+<div>
+<p class="lead">Ingeniero Constructor, Dibujante Arquitectónico y Estructural. Hoy trabajo como Modelador BIM de Obras Civiles en Constructora Interhaus.</p>
+<p class="soft">Coordino entre proyectistas, especialistas, contratistas y clientes para que la información técnica sea consistente desde el diseño hasta el As-Built. Curso el Diplomado en Python &amp; Data Analytics para llevar los datos y la IA a la gestión de proyectos.</p>
+<dl class="datos">
+<div><dt>Experiencia</dt><dd>Más de 13 años en obra, oficina técnica y BIM</dd></div>
+<div><dt>Trayectoria</dt><dd>Cinco empresas y práctica independiente</dd></div>
+<div><dt>Formación</dt><dd>Dos títulos y un diplomado en curso</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="seq" id="secuencia" data-defer aria-label="Secuencia constructiva">
+<div class="seq-in">
+<div class="seq-txt"><h2 class="seq-t" id="sqt"></h2><p id="sqp"></p>
+<div class="seq-steps" id="sqs"></div></div>
+<div class="seq-img" id="sqi"></div>
+<div class="seq-bar"><span class="lbl">Proyecto Corporativo, piso 16</span><i><b id="sqb"></b></i><span class="lbl num" id="sqn">1 de 4</span></div>
+</div></section>
+
+<section class="gdl cnf" id="cenefa" data-defer aria-label="Modificación de estructura">
+<div class="gdl-in">
+<div class="gdl-txt">
+<h2 class="seq-t" id="ct"></h2>
+<p id="cp"></p>
+<div class="delta" id="cdel">
+<div><span>Dintel</span><b data-a="474" data-b="535" data-d="0">474</b><i>mm</i><em>+61</em></div>
+<div><span>Ángulo del arco</span><b data-a="40.42" data-b="32.20" data-d="2">40,42</b><i>°</i><em>−8,22°</em></div>
+<div><span>Tramo plano del sofito</span><b data-a="233" data-b="436" data-d="0">233</b><i>mm</i><em>+203</em></div>
+</div>
+<div class="seq-steps" id="cs"></div>
+</div>
+<div class="win" id="cwin">
+<div class="win-bar"><i></i><i></i><i></i><span>Cenefa CNF-L curva · Piso 16 · Proyecto Corporativo</span><b id="ctab">Plano</b></div>
+<div class="win-body">
+<div class="gv cv on"><picture><source type="image/avif" data-srcset="img/cenefa/antes.avif"><img data-src="img/cenefa/antes.webp" alt="Perfil original de la cenefa: dintel 474 mm y arco de 40,42°" class="pl" decoding="async" data-l></picture><span class="tagx">Antes</span></div>
+<div class="gv cv cv-new"><picture><source type="image/avif" data-srcset="img/cenefa/antes.avif"><img data-src="img/cenefa/antes.webp" alt="" class="pl" decoding="async" data-l></picture><div class="wipe"><picture><source type="image/avif" data-srcset="img/cenefa/despues.avif"><img data-src="img/cenefa/despues.webp" alt="Perfil modificado de la cenefa: dintel 535 mm y arco de 32,20°" class="pl" decoding="async" data-l></picture></div><span class="wline"></span><span class="tagx">Después</span></div>
+<div class="gv cv"><picture><source type="image/avif" data-srcset="img/cenefa/master.avif"><img data-src="img/cenefa/master.webp" alt="Script Master GDL con la sección medida del IFC" class="cd" decoding="async" data-l></picture>
+<span class="hl" style="left:0;top:18.6%;width:100%;height:2.9%"><em>Dintel 535 en plano</em></span>
+<span class="hl" style="left:0;top:29.1%;width:100%;height:2.9%"><em>Arco 32,20°</em></span>
+<span class="hl" style="left:0;top:76.6%;width:62%;height:19.6%"><em>Cubicación automática</em></span></div>
+<div class="gv cv"><picture><source type="image/avif" data-srcset="img/cenefa/script3d.avif"><img data-src="img/cenefa/script3d.webp" alt="Script 3D GDL de la cenefa curva" class="cd" decoding="async" data-l></picture>
+<span class="hl" style="left:0;top:58.5%;width:72%;height:20.5%"><em>Arco del sofito, generado por segmentos</em></span></div>
+<div class="gv cv cv-mod"><picture><source type="image/avif" data-srcset="img/cenefa/modelo.avif"><img data-src="img/cenefa/modelo.webp" alt="Cenefa colocada en el modelo 3D del piso 16" decoding="async" data-l></picture><span class="tagx">En el modelo</span></div>
+</div></div>
+</div></section>
+
+<section class="gdl" id="gdl" data-defer aria-label="Del objeto al código">
+<div class="gdl-in">
+<div class="gdl-txt">
+<h2 class="seq-t" id="gt"></h2>
+<p id="gp"></p>
+<div class="seq-steps" id="gs"></div>
+<a class="bridge" href="https://patriciofd0.github.io/github.io-cubicador/" target="_blank" rel="noopener"><span>Del BIM a la obra</span>Cubicador web para jefes de obra sin acceso a BIM <b><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-1px"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></b></a>
+</div>
+<div class="win" id="gwin">
+<div class="win-bar"><i></i><i></i><i></i><span>Tabique 06.gsm · Archicad</span><b id="gtab">3D</b></div>
+<div class="win-body">
+<div class="gv gv0"><picture><source type="image/avif" data-srcset="img/gdl/objeto.avif"><img data-src="img/gdl/objeto.webp" alt="Tabique steel frame 06 en vista 3D" decoding="async" data-l></picture><div class="scan"></div></div>
+<div class="gv gv1"><picture><source type="image/avif" data-srcset="img/gdl/parametros.avif"><img data-src="img/gdl/parametros.webp" alt="Ventana de parámetros del tabique" decoding="async" data-l></picture>
+<span class="hl" style="left:48.5%;top:11.4%;width:51%;height:38.5%"><em>Vista previa</em></span>
+<span class="hl" style="left:.5%;top:73%;width:35%;height:25%"><em>Largo · alto · separación</em></span>
+<span class="hl" style="left:36%;top:73%;width:36%;height:25%"><em>Perfiles C y U</em></span></div>
+<div class="gv gv2"><pre class="code" id="gcode" aria-label="Script 3D en GDL"></pre></div>
+<div class="gv gv3"><picture><source type="image/avif" data-srcset="img/gdl/cubicacion.avif"><img data-src="img/gdl/cubicacion.webp" alt="Tabla de parámetros con cubicación automática" class="dim" decoding="async" data-l></picture>
+<div class="cub"><div class="big"><strong data-v="16.39" data-d="2">0</strong><span>ml totales de acero</span></div>
+<div class="sm"><div><strong data-v="11.99" data-d="2">0</strong><span>ml montantes</span></div><div><strong data-v="2.40" data-d="2">0</strong><span>ml manguitos</span></div><div><strong data-v="2.00" data-d="2">0</strong><span>ml canal</span></div><div><strong data-v="5" data-d="0">0</strong><span>barras de montante</span></div><div><strong data-v="3" data-d="0">0</strong><span>barras de canal</span></div><div><strong data-v="5.46" data-d="2">0</strong><span>ml por m²</span></div></div></div></div>
+</div></div>
+</div></section>
+
+<section class="band" id="proyectos"><div class="wrap">
+<div class="head"><h2>Proyectos</h2>
+<div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div></div>
+<div class="grid all" id="grid"></div>
+</div></section>
+
+<section class="band" id="areas" style="background:var(--bg2)"><div class="wrap">
+<h2>Lo que <span class="l">aporto.</span></h2>
+<p class="lead soft">Áreas en las que puedo sumar a un proyecto o a una consultora.</p>
+<div class="notas" id="areaGrid"></div>
+</div></section>
+
+<section class="band" id="trayectoria"><div class="wrap">
+<h2>Trayectoria <span class="l">en obra.</span></h2>
+<table class="rev"><thead><tr><th scope="col">Período</th><th scope="col">Empresa y cargo</th><th scope="col">Trabajo</th></tr></thead><tbody id="tlList"></tbody></table>
+</div></section>
+
+<section class="band" id="formacion" style="padding-top:0"><div class="wrap two">
+<div><h2>Formación</h2><ul class="edu" id="edu"></ul></div>
+<div><h2>Herramientas</h2><div class="tools" id="tools"></div></div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+<h2>Hablemos <span class="l">de tu proyecto.</span></h2>
+<p class="lead">Disponible para asesorías en coordinación BIM, oficina técnica, optimización de procesos constructivos e IA aplicada a la construcción.</p>
+<div class="links">
+<a href="mailto:patriciofd0@gmail.com"><span>Correo</span>patriciofd0@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+<a href="https://www.linkedin.com/in/josepatriciof/" target="_blank" rel="noopener"><span>LinkedIn</span>linkedin.com/in/josepatriciof<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+</div>
+</div></section>
+<footer><span>José Patricio Farías Díaz · Santiago, Chile</span><span>© 2026</span></footer>
+
+<div id="lg-ov" class="lg-ov" hidden role="dialog" aria-label="Central de biomasa La Gloria"><button class="lg-x" id="lg-x" aria-label="Cerrar" style="display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+<section id="lg-gloria" data-defer aria-label="Central de biomasa La Gloria">
+<div class="lg-head"><div class="tag cap">Proyecto · Energía</div><h2 class="cap">Central de biomasa <em>La Gloria</em></h2><p>Maqueta isométrica del emplazamiento, vuelo nocturno sobre el terreno y fotomontaje desde la ruta.</p></div>
+<section class="lgsticky" id="lg-iso"><div class="lgpin">
+ <div class="cap-box"><div class="lgn cap" id="lg-in">01 / 04</div><h2 class="cap" id="lg-ih">Terreno</h2><p id="lg-ip"></p></div>
+ <div class="steps" id="lg-ist"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+ <svg id="lg-isvg" viewBox="-580 -110 1230 800"></svg>
+</div></section>
+
+<section class="lgsticky" id="lg-noche"><div class="lgpin">
+ <div class="frame"><div class="cam" id="lg-ncam">
+  <picture><source type="image/avif" data-srcset="img/biomasa/aereo.avif"><img data-src="img/biomasa/aereo.webp" id="lg-nimg" alt="Emplazamiento" decoding="async" data-l></picture>
+  <svg viewBox="0 0 822 440" preserveAspectRatio="none">
+   <defs><filter id="lg-gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+   <polygon id="lg-lote" points="155,194 555,86 610,282" fill="none" stroke="#ffd36b" stroke-width="2.2" filter="url(#lg-gl)" stroke-linejoin="round"/>
+   <g id="lg-luces"></g>
+  </svg></div>
+  <div class="ngrade" id="lg-ngr"></div>
+  <i class="lgcorner lgc1"></i><i class="lgcorner lgc2"></i><i class="lgcorner lgc3"></i><i class="lgcorner lgc4"></i>
+  <div class="ntitle cap">Central de biomasa La Gloria<span></span></div>
+  <div class="nlbls cap"><div><b>Emplazamiento</b>Modelo sobre terreno</div><div><b>Cortina vegetal</b>Perímetro del lote</div><div><b>Acceso</b>Desde la ruta</div></div>
+ </div>
+</div></section>
+
+<section class="basec"><h2 class="cap">Desde la ruta <em>antes y después</em></h2>
+<div class="ba" id="lg-ba"><picture><source type="image/avif" data-srcset="img/biomasa/antes.avif"><img data-src="img/biomasa/antes.webp" alt="Situación actual" decoding="async" data-l></picture><div class="top"><picture><source type="image/avif" data-srcset="img/biomasa/despues.avif"><img data-src="img/biomasa/despues.webp" alt="Con proyecto" decoding="async" data-l></picture></div><div class="line"></div><span class="lb l1 cap">Situación actual</span><span class="lb l2 cap">Con proyecto</span></div>
+<p class="note">La maqueta isométrica es un esquema dibujado en código a partir de tu modelo (distribución aproximada). Las imágenes son las tuyas, recortadas sin el texto de la lámina.</p>
+</section>
+<div class="lg-foot"><button id="lg-galb" class="lg-btn">Ver láminas del proyecto</button><button id="lg-back" class="lg-btn lg-alt">Volver al portafolio</button></div></div>
+<div id="pn-ov" hidden role="dialog" aria-label="Central de biomasa Panimávida"><button class="pn-x" id="pn-x" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+<section id="pn-sec" aria-label="Central de biomasa Panimávida">
+<div class="pn-head"><h2>Central de biomasa <span>Panimávida</span></h2><p>Maqueta isométrica del recinto que se arma con el scroll: emplazamiento, recepción y clasificación, central, paneles solares y punto limpio.</p></div>
+<section id="pn-iso"><div class="pn-pin">
+ <div class="pn-cap"><h3 id="pn-ih">Emplazamiento</h3><p id="pn-ip"></p></div>
+ <div class="pn-steps" id="pn-ist" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+ <svg id="pn-svg" viewBox="60 180 1700 900" role="img" aria-label="Maqueta isométrica de la central de biomasa Panimávida"></svg>
+</div></section>
+<p class="pn-note">Maqueta dibujada en código a partir de la perspectiva axonométrica del proyecto, con datos de sus láminas. Distribución aproximada.</p>
+<div class="pn-foot"><button id="pn-galb" class="btn">Ver láminas del proyecto</button><button id="pn-back" class="btn pn-alt">Volver al portafolio</button></div>
+</section></div>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dimg"><img id="di" alt=""><button class="nv pv" id="dp" aria-label="Imagen anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><button class="nv nx" id="dn" aria-label="Imagen siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button><span class="cnt" id="dk"></span></div><div class="strip" id="ds"></div>
+<div class="dbody"><div><h3 id="dt"></h3><span class="lbl" id="dy" style="display:block;margin-top:8px"></span><p id="dd" style="color:var(--soft);margin-top:12px"></p><div class="chips" id="dc"></div><a id="dl" class="pill" style="margin-top:18px" target="_blank" rel="noopener" hidden>Visitar sitio</a></div>
+<button class="x" id="dx" aria-label="Cerrar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+</dialog>
+
+<script>
+const SM=new Set(["carro", "chonchi", "colchones", "corporativo", "industrial", "mueble", "panimavida", "retail", "totem", "vivienda"]),FW={"carro": 1600, "chonchi": 1800, "colchones": 1800, "corporativo": 2000, "industrial": 1920, "mueble": 1920, "panimavida": 1800, "retail": 1920, "totem": 1346, "vivienda": 1920};
+window.AV=false;{const t=new Image();t.onload=()=>{window.AV=t.width>0};t.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyExlHh4Yhh5555oAAAJBAyRxhQr4='}
+const av=u=>window.AV&&/^img\/.*\.webp$/.test(u)?u.replace(/\.webp$/,'.avif'):u;
+const pic=(b,attr,sizes)=>{const n=b.split('/').pop(),sm=SM.has(n);const ss=sm?` srcset="${b}-sm.avif 960w, ${b}.avif ${FW[n]}w" sizes="${sizes}"`:` srcset="${b}.avif"`;
+ return `<picture><source type="image/avif"${ss}><img src="${b}.webp"${sm?` srcset="${b}-sm.webp 960w, ${b}.webp ${FW[n]}w" sizes="${sizes}"`:''} ${attr} data-l></picture>`};
+const unl=i=>i.removeAttribute('data-l');
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')unl(e.target)},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')unl(e.target)},true);
+const hyd=el=>{el.querySelectorAll('[data-srcset]').forEach(x=>{x.srcset=x.dataset.srcset;x.removeAttribute('data-srcset')});el.querySelectorAll('img[data-src]').forEach(x=>{x.src=x.dataset.src;x.removeAttribute('data-src')})};
+const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hyd(e.target);dio.unobserve(e.target)}}),{rootMargin:'100% 0px'});
+addEventListener('DOMContentLoaded',()=>document.querySelectorAll('[data-defer]').forEach(x=>dio.observe(x)));
+{
+const $=id=>document.getElementById(id);
+const hdr=$('top');const onScroll=()=>hdr.classList.toggle('solid',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const goHero=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+const him=document.querySelector('.shot img');if(him.complete)goHero();else{him.addEventListener('load',goHero);him.addEventListener('error',goHero);setTimeout(goHero,1500)}
+
+
+const etapas=[
+{l:'Obra gruesa',t:'El espacio <em>vacío.</em>',p:'Losa, muros perimetrales, núcleo central y pilares de hormigón del piso 16. El punto de partida, antes de cualquier intervención.'},
+{l:'Estructura',t:'Acero <em>a medida.</em>',p:'Perfiles CNF de acero galvanizado desarrollados como objetos paramétricos GDL, a la altura del cielo: C, L, U, curvos y soportes para iluminación LED.'},
+{l:'Tabiquería',t:'Los recintos <em>toman forma.</em>',p:'Tabiques de volcanita, viguetas y dinteles que definen oficinas, salas y circulaciones bajo la estructura.'},
+{l:'Terminaciones',t:'Listo para <em>habitar.</em>',p:'Muros cortina, tabiques de vidrio, puertas y pilares revestidos en madera. El modelo completo, coordinado para construir.'}];
+const sq=$('secuencia'),sqi=$('sqi');
+sq.style.height=(etapas.length*60+100)+'vh';
+sqi.innerHTML=etapas.map((e,i)=>`<picture><source type="image/avif" data-srcset="img/secuencia/etapa-${i+1}-sm.avif 960w, img/secuencia/etapa-${i+1}.avif 2000w" sizes="(max-width:800px) 92vw, 60vw"><img data-src="img/secuencia/etapa-${i+1}-sm.webp" alt="Etapa ${i+1}: ${e.l}" decoding="async" data-l></picture>`).join('');
+$('sqs').innerHTML=etapas.map(e=>`<span>${e.l}</span>`).join('');
+const simgs=[...sqi.querySelectorAll('img')],ssteps=[...$('sqs').children];['sqt','sqp'].forEach(id=>$(id).classList.add('swap'));
+let scur=-1;
+const sshow=i=>{if(i===scur)return;const fwd=i>scur;scur=i;
+simgs.forEach((im,k)=>{im.classList.toggle('on',k===i);im.classList.toggle('under',k<i)});
+ssteps.forEach((s2,k)=>s2.classList.toggle('on',k<=i));
+const els=['sqt','sqp'].map($);els.forEach(e=>e.classList.add('out'));
+setTimeout(()=>{const e=etapas[i];$('sqt').innerHTML=e.t;$('sqp').textContent=e.p;els.forEach(x=>x.classList.remove('out'))},250);
+$('sqn').textContent=(i+1)+' de '+etapas.length;};
+const sscroll=()=>{const r=sq.getBoundingClientRect(),tot=r.height-innerHeight,y=Math.min(Math.max(-r.top,0),tot),f=tot>0?y/tot:0;
+$('sqb').style.width=(f*100)+'%';sshow(Math.min(etapas.length-1,Math.floor(f*etapas.length)));};
+let stick=false;addEventListener('scroll',()=>{if(stick)return;stick=true;requestAnimationFrame(()=>{stick=false;sscroll()})},{passive:true});addEventListener('resize',sscroll);sscroll();
+
+const pasos=[
+{l:'Objeto 3D',tab:'3D',t:'Un tabique, <em>un objeto.</em>',p:'Tabique steel frame 06: montantes C y canales U modelados como un solo objeto paramétrico GDL en Archicad.'},
+{l:'Parámetros',tab:'Ajustes',t:'Se ajusta, <em>no se redibuja.</em>',p:'Largo, alto, separación de montantes y perfiles se editan en una interfaz propia. El objeto se recalcula al instante.'},
+{l:'Script GDL',tab:'Script 3D',t:'Escrito <em>en código.</em>',p:'El script 3D genera canales y montantes con ciclos y subrutinas, y agrega hotspots para editar la altura directamente en el modelo.'},
+{l:'Cubicación',tab:'Cubicación',t:'Cubica <em>solo.</em>',p:'El mismo objeto calcula barras comerciales, empalmes y metros lineales de acero, listos para pedir materiales.'}];
+const code=[
+'! ======================================',
+'!  TABIQUE INTERHAUS 06 - SCRIPT 3D',
+'! ======================================',
+'BUILDING_MATERIAL mat_acero',
+'unID = 100',
+'',
+'! --- Canal inferior ---',
+'PEN pen_canal',
+'GOSUB "canal"',
+'',
+'! --- Canal superior (espejada) ---',
+'ADDZ ZZYZX',
+'MULZ -1',
+'GOSUB "canal"',
+'DEL 2',
+'',
+'! --- Montantes ---',
+'PEN pen_montante',
+'FOR i = 1 TO _n',
+'    IF i < _n THEN',
+'        _x = (i - 1) * sep_montante : _s = 1',
+'    ELSE',
+'        _x = A : _s = -1',
+'    ENDIF',
+'    ADD _x, _y0, esp',
+'    MULX _s',
+'    GOSUB "montante"',
+'    DEL 2',
+'NEXT i',
+'',
+'! --- Hotspot editable de alto (ZZYZX) ---',
+'HOTSPOT 0, 0, 0,      unID, ZZYZX, 1+128 : unID = unID + 1',
+'HOTSPOT 0, 0, ZZYZX,  unID, ZZYZX, 2     : unID = unID + 1',
+'HOTSPOT 0, 0, -1,     unID, ZZYZX, 3     : unID = unID + 1',
+'',
+'END'];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hi=l=>{if(/^\s*!/.test(l))return `<span class="cm">${esc(l)}</span>`;
+return esc(l).replace(/("[^"]*")|\b(BUILDING_MATERIAL|PEN|GOSUB|ADDZ|MULZ|MULX|DEL|FOR|TO|IF|THEN|ELSE|ENDIF|ADD|NEXT|HOTSPOT|END)\b|(\b\d+\b)/g,(m,a,b,c)=>a?`<span class="st">${a}</span>`:b?`<span class="k">${b}</span>`:`<span class="nu">${c}</span>`)};
+const gc=$('gcode');gc.innerHTML=code.map(l=>`<span class="ln">${hi(l)||' '}</span>`).join('');
+const lns=[...gc.children];
+const gsec=$('gdl'),gwin=$('gwin'),gvs=[...document.querySelectorAll('#gdl .gv')];
+gsec.style.height=(pasos.length*65+100)+'vh';
+$('gs').innerHTML=pasos.map(e=>`<span>${e.l}</span>`).join('');
+const gst=[...$('gs').children];['gt','gp'].forEach(id=>$(id).classList.add('swap'));
+let gcur=-1,counted=false;
+const fmt=(v,d)=>v.toFixed(d).replace('.',',');
+const countUp=()=>{if(counted)return;counted=true;document.querySelectorAll('#gdl .gdl-in .cub [data-v]').forEach((el,k)=>{const v=+el.dataset.v,d=+el.dataset.d,t0=performance.now()+k*90;
+const st=t=>{const q=Math.min(1,Math.max(0,(t-t0)/1500)),e=1-Math.pow(1-q,4);el.textContent=fmt(v*e,d);if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+const gshow=i=>{if(i===gcur)return;gcur=i;gvs.forEach((v,k)=>v.classList.toggle('on',k===i));gst.forEach((x,k)=>x.classList.toggle('on',k<=i));
+const els=['gt','gp'].map($);els.forEach(e=>e.classList.add('out'));
+setTimeout(()=>{const e=pasos[i];$('gt').innerHTML=e.t;$('gp').textContent=e.p;els.forEach(x=>x.classList.remove('out'))},250);
+$('gtab').textContent=pasos[i].tab;gsec.classList.toggle('last',i===3);if(i===3)countUp();};
+const gscroll=()=>{const r=gsec.getBoundingClientRect(),tot=r.height-innerHeight,y=Math.min(Math.max(-r.top,0),tot),f=tot>0?y/tot:0;
+const fi=f*pasos.length,i=Math.min(pasos.length-1,Math.floor(fi)),local=fi-i;gshow(i);
+const vis=r.top<innerHeight&&r.bottom>0;
+
+if(i===2){const n=Math.ceil(Math.min(1,local*1.35)*lns.length);lns.forEach((l,k)=>{l.classList.toggle('on',k<n);l.classList.toggle('cur',k===n-1)});
+const lh=lns[0].offsetHeight||22,maxv=gc.clientHeight-40,over=n*lh-maxv;gc.scrollTop=over>0?over:0;}
+else if(i>2)lns.forEach(l=>{l.classList.add('on');l.classList.remove('cur')});};
+let gtick=false;addEventListener('scroll',()=>{if(gtick)return;gtick=true;requestAnimationFrame(()=>{gtick=false;gscroll()})},{passive:true});addEventListener('resize',gscroll);gscroll();
+
+const cpasos=[
+{l:'Perfil original',s:'Original',tab:'Plano · antes',t:'El perfil <em>original.</em>',p:'Cenefa curva CNF-L del piso 16 tal como venía: dintel de 474 mm y un arco de 40,42° que dejaba un tramo plano corto en el sofito.'},
+{l:'Perfil modificado',s:'Modificado',tab:'Plano · después',t:'La estructura <em>se ajusta.</em>',p:'Se rediseña la sección: dintel de 535 mm, arco más tendido de 32,20° y un sofito plano de 436 mm, manteniendo perfiles C 60×38 y U 62×25.'},
+{l:'Master GDL',s:'Master',tab:'Script Master',t:'Medidas <em>desde el IFC.</em>',p:'El script Master toma la sección medida del IFC: nuevos valores de dintel y arco, largos derivados de cada pieza y la cubicación de acero recalculada sola.'},
+{l:'Script 3D',tab:'Script 3D',t:'El arco, <em>en código.</em>',p:'El script 3D arma cada cercha: cordón, montante, pie, dintel y sofito, y genera el arco por segmentos a partir del radio y los ángulos nuevos.'},
+{l:'En el modelo',s:'Modelo',tab:'3D · Piso 16',t:'Listo <em>en obra.</em>',p:'La cenefa modificada queda colocada en el modelo del piso 16, coordinada con losa, vigas y muro cortina.'}];
+const csec=$('cenefa'),cwin=$('cwin'),cvs=[...csec.querySelectorAll('.cv')];
+csec.style.height=(cpasos.length*60+100)+'vh';
+$('cs').innerHTML=cpasos.map(e=>`<span>${e.s||e.l}</span>`).join('');
+const cst=[...$('cs').children];['ct','cp'].forEach(id=>$(id).classList.add('swap'));
+const dels=[...$('cdel').querySelectorAll('b')];let ccur=-1,cmod=null;
+const animDel=to=>{if(cmod===to)return;cmod=to;csec.classList.toggle('mod',to);dels.forEach(el=>{const a=+el.dataset[to?'a':'b'],b=+el.dataset[to?'b':'a'],d=+el.dataset.d,t0=performance.now();
+const st=t=>{const q=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-q,3);el.textContent=fmt(a+(b-a)*e,d);if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)})};
+const cshow=i=>{if(i===ccur)return;ccur=i;cvs.forEach((v,k)=>v.classList.toggle('on',k===i));cst.forEach((x,k)=>x.classList.toggle('on',k<=i));
+const els=['ct','cp'].map($);els.forEach(e=>e.classList.add('out'));
+setTimeout(()=>{const e=cpasos[i];$('ct').innerHTML=e.t;$('cp').textContent=e.p;els.forEach(x=>x.classList.remove('out'))},250);
+$('ctab').textContent=cpasos[i].tab;animDel(i>=1);};
+const cscroll=()=>{const r=csec.getBoundingClientRect(),tot=r.height-innerHeight,y=Math.min(Math.max(-r.top,0),tot),f=tot>0?y/tot:0;
+cshow(Math.min(cpasos.length-1,Math.floor(f*cpasos.length)));
+};
+let ctick=false;addEventListener('scroll',()=>{if(ctick)return;ctick=true;requestAnimationFrame(()=>{ctick=false;cscroll()})},{passive:true});addEventListener('resize',cscroll);
+cscroll();
+
+// móvil: pasos apilados con scroll normal (sin fijar ni inclinar)
+(()=>{if(!matchMedia('(max-width:800px)').matches)return;
+const build=(sec,steps,winTitle,extra)=>{const inn=sec.querySelector('.gdl-in'),vs=[...sec.querySelectorAll('.win-body > .gv')],st=document.createElement('div');st.className='mst';
+ steps.forEach((e,i)=>{const b=document.createElement('article');b.className='mb';const v=vs[i].cloneNode(true);v.classList.add('on');
+  v.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));v.querySelectorAll('.ln').forEach(x=>{x.classList.add('on');x.classList.remove('cur')});v.querySelectorAll('[data-v]').forEach(x=>x.textContent=fmt(+x.dataset.v,+x.dataset.d));
+  b.innerHTML=`<h2 class="seq-t">${e.t}</h2><p>${e.p}</p>${extra?extra(i):''}<div class="win${v.classList.contains('gv2')||v.classList.contains('gv3')?' wcode':''}"><div class="win-bar"><i></i><i></i><i></i><span>${winTitle}</span><b>${e.tab}</b></div><div class="win-body"></div></div>`;
+  b.querySelector('.win-body').appendChild(v);st.appendChild(b)});
+ sec.classList.add('mob');sec.style.height='auto';inn.after(st);return st};
+const del=i=>{if(i>1)return'';const d=$('cdel').cloneNode(true);d.removeAttribute('id');if(i===1)d.classList.add('mod');d.querySelectorAll('b').forEach(x=>x.textContent=fmt(+x.dataset[i?'b':'a'],+x.dataset.d));return d.outerHTML};
+const brg=i=>i===pasos.length-1?document.querySelector('#gdl .bridge').outerHTML.replace('class="bridge"','class="bridge on"'):'';
+const all=[build(csec,cpasos,'Cenefa CNF-L curva · Piso 16',del),build(gsec,pasos,'Tabique 06.gsm · Archicad',brg)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+all.forEach(st=>st.querySelectorAll('.mb').forEach(b=>io.observe(b)));})();
+const ic={
+bim:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4L35 12V28L20 36L5 28V12Z"/><path d="M5 12L20 20L35 12M20 20V36"/></svg>',
+web:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="32" height="24" rx="2"/><path d="M4 13H36M15 36H25M20 31V36"/></svg>',
+data:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="22" height="22" rx="2"/><path d="M14 4V9M20 4V9M26 4V9M14 31V36M20 31V36M26 31V36M4 14H9M4 20H9M4 26H9M31 14H36M31 20H36M31 26H36"/></svg>'};
+const proj=[
+{k:'bim',img:'corporativo',fit:1,gal2:['img/full/corporativo.webp','img/gal/piso-tecnico-1.webp','img/gal/piso-tecnico-2.webp','img/gal/piso-tecnico-3.webp'],t:'Corporativo',y:'Interhaus · 2026 – hoy',d:'Remodelación y habilitación de oficinas modelada en Archicad. Desarrollé las estructuras de acero galvanizado (perfiles C, L, U, curvos y para iluminación LED) como objetos paramétricos GDL, en azul en la maqueta. También incluye el piso técnico: axonometría con pedestales, paneles y cargas por recinto (sala de servidores, UPS y planta libre), más detalle y corte del sistema sobre la losa. En Interhaus también gestiono materiales de obra con aplicaciones a medida y estudio propuestas de obras civiles con modelos IFC.',c:['Archicad','GDL','IFC','Acero galvanizado','Piso técnico']},
+{k:'energia',img:'totem',g:4,t:'Tótem solar',y:'Energía',d:'Diseño y modelado 3D de un tótem urbano con panel solar, con renders en contexto y planos de detalle.',c:['Modelado 3D','Render','Planos']},
+{k:'energia',img:'carro',g:4,t:'Carro solar',y:'Energía',d:'Modelado de un carro remolque con paneles solares, renders y registro de su montaje y uso en terreno.',c:['Energía solar','Modelado 3D','Terreno']},
+{k:'bim',img:'sst',g:7,t:'Sistema solar en edificio Mirador Central',y:'BIM · Energía',d:'Modelo BIM de la instalación solar en cubierta, con coordinación de instalaciones entre especialidades.',c:['BIM','Solar','Coordinación']},
+{k:'industrial',img:'industrial',gal2:['img/gal/industrial-1.webp','img/gal/industrial-2.webp','img/gal/industrial-3.webp'],vids:['427210373'],t:'Taller detailing',y:'Industrial',d:'Planta de distribución y modelo 3D de un taller de detailing automotriz, con zona de trabajo, recepción y sala de espera.',c:['Planos','Modelo 3D','Render']},
+{k:'industrial',img:'colchones',fit:1,gal2:['img/gal/industrial-4.webp','img/gal/industrial-5.webp'],t:'Fábrica de colchones',y:'Industrial',d:'Planta general y elevación de una fábrica de colchones.',c:['Planos','Elevaciones']},
+{k:'industrial',img:'panimavida',x:'panimavida',fit:1,gal2:['img/gal/industrial-6.webp','img/gal/industrial-7.webp','img/gal/industrial-8.webp'],t:'Central de biomasa Panimávida',y:'Industrial · Energía',d:'Emplazamiento sobre el terreno, planta general y modelo 3D del recinto de una central de biomasa.',c:['Emplazamiento','Planta general','Modelo 3D']},
+{k:'industrial',img:'chonchi',fit:1,gal2:['img/gal/industrial-9.webp','img/gal/industrial-10.webp'],t:'Fábrica de subprocesos Chonchi',y:'Industrial · Chiloé',d:'Plantas de arquitectura y vistas 3D de los módulos de una fábrica de subprocesos en Chonchi, Chiloé.',c:['Plantas','Vistas 3D']},
+{k:'industrial',img:'biomasa',g:3,x:'gloria',t:'Central de biomasa La Gloria',y:'Industrial · Energía',d:'Modelo de emplazamiento de la central sobre el terreno, para visualizar el proyecto en su entorno.',c:['Biomasa','Emplazamiento','Render']},
+{k:'arq',img:'vivienda',g:11,vids:['428281418','428544742'],t:'Vivienda con energía solar',y:'Habitacional',d:'Proyecto habitacional modelado en BIM, con renders exteriores, interiores amoblados y recorrido en video.',c:['Habitacional','Render','Video']},
+{k:'arq',img:'retail',g:8,vids:['426892943'],t:'Habilitación retail',y:'Retail',d:'Render de tienda y planos de habilitación comercial: plantas, elevaciones y detalles de mobiliario.',c:['Retail','Render','Planos']},
+{k:'arq',img:'mueble',g:10,t:'Mobiliario a medida',y:'Mobiliario',d:'Muebles modelados en 3D con planos de fabricación, y fotos de los muebles instalados, incluidas cocinas del edificio Mirador Central.',c:['Mobiliario','Fabricación','Instalación']},
+{k:'digital',img:'cubicador',web:'https://patriciofd0.github.io/github.io-cubicador/',url:'patriciofd0.github.io',gal2:['img/full/cubicador.webp','img/full/cubicador-2.webp'],t:'Cubicador de tabiquería steel frame',y:'Interhaus · 2026',d:'Aplicación web que desarrollé para que jefes de obra y personal sin acceso a BIM cubiquen tabiques steel frame de forma óptima: montantes, canales, traslapos y planchas de yeso-cartón con despiece real, elevación del muro, aprovechamiento de barras y lista unificada de materiales exportable a CSV y Excel. Funciona sin conexión.',c:['App web','Steel frame','Cubicación','Sin conexión']},
+{k:'digital',img:'colorstone',web:'https://www.colorstone.cl/',t:'Sitio web y catálogo 3D · Color Stone',y:'Independiente · 2024',d:'Coordiné con una empresa externa el desarrollo del sitio en WordPress, supervisé el HTML y la interfaz, y modelé en Archicad y rendericé en Lumion las muestras del catálogo.',c:['WordPress','Archicad','Lumion']},
+{k:'digital',i:'data',img:'impresion-3d',lvid:['video/impresion-3d.mp4'],t:'Prototipos y automatización',y:'Wins Design · 2016 – 2020',d:'Prototipos con impresión 3D y automatización con Arduino: sensores de temperatura y humedad, actuadores, diseño de placas e instalación de sensores.',c:['Arduino','Impresión 3D','Sensores']}];
+const short=d=>{const s=d.split('. ')[0];return s.length>115?s.slice(0,112).replace(/\s\S*$/,'')+'…':s+(s.endsWith('.')?'':'.')};
+$('grid').innerHTML=proj.map((p,n)=>`<button class="card" data-k="${p.k}" data-n="${n}"><div class="ph">${(p.vids||p.lvid)?`<span class="vbadge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>Video</span>`:''}${p.img?(p.web?`<div class="bw"><i></i><i></i><i></i><span>${p.url||'colorstone.cl'}</span></div>`:'')+pic('img/full/'+p.img,`alt="" loading="lazy" decoding="async"${p.fit?' class="fit"':''}`,'(max-width:600px) 92vw, (max-width:1100px) 46vw, 40vw'):ic[p.i]}</div><div class="meta"><h3>${p.t}</h3><span class="lbl">${p.y}${p.g?` · ${p.g} imágenes`:''}${(p.vids||p.lvid)?` · ${(p.vids||p.lvid).length} video${(p.vids||p.lvid).length>1?'s':''}`:''}</span><p>${short(p.d)}</p></div></button>`).join('');
+const cats=[['todos','Todos'],['energia','Energía'],['bim','BIM'],['industrial','Industrial'],['arq','Arquitectura y mobiliario'],['digital','Digital']];
+const fb=$('filters');fb.innerHTML=cats.map(c=>`<button data-k="${c[0]}" aria-pressed="${c[0]=='todos'}">${c[1]}</button>`).join('');
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('grid').classList.toggle('all',b.dataset.k=='todos');
+document.querySelectorAll('#grid .card').forEach(a=>{a.hidden=!(b.dataset.k=='todos'||a.dataset.k==b.dataset.k);a.classList.add('in')})});
+const dlg=$('dlg');
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const p=proj[c.dataset.n];
+if(p.x&&!window.lgSkip){const f=p.x==='gloria'?window.lgOpen:window.pnOpen;if(f){f(c);return}}window.lgSkip=false;
+const di=$('di');di.parentElement.style.display=p.img?'':'none';
+gal=p.gal2?p.gal2:p.g?Array.from({length:p.g},(_,j)=>`img/gal/${p.img}-${j+1}.webp`):(p.img?['img/full/'+p.img+'.webp']:[]);if(p.vids)gal=p.vids.map(v=>'vimeo:'+v).concat(gal);if(p.lvid)gal=p.lvid.map(v=>'mp4:'+v).concat(gal.filter(u=>!u.includes('impresion-3d')));gi=0;gt=p.t;
+$('ds').innerHTML=gal.length>1?gal.map((u,j)=>u.startsWith('mp4:')?`<button class="vth" aria-label="Video ${j+1}" data-j="${j}"><img src="${av('img/full/'+u.split('/').pop().replace('.mp4','.webp'))}" alt="" loading="lazy"></button>`:u.startsWith('vimeo:')?`<button class="vth" aria-label="Video ${j+1}" data-j="${j}"><img src="${VTH[u.slice(6)]}" alt="" loading="lazy"></button>`:`<button aria-label="Imagen ${j+1}" data-j="${j}"><img src="${av(u.includes('/gal/')?u.replace('/gal/','/gal/th/'):u)}" alt="" loading="lazy"></button>`).join(''):'';
+$('dp').hidden=$('dn').hidden=gal.length<2;if(gal.length)go(0);else $('dk').textContent='';
+$('dy').textContent=p.y;$('dt').textContent=p.t;$('dd').textContent=p.d;const dl=$('dl');dl.hidden=!p.web;if(p.web){dl.href=p.web;dl.textContent=p.url?'Abrir aplicación':'Visitar sitio';}$('dc').innerHTML=p.c.map(x=>`<span>${x}</span>`).join('');
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');});
+let gal=[],gi=0,gt='';const VTH={"427210373": "https://i.vimeocdn.com/video/906000986-41d868d6aec74578e426a73c32a9712c5ed6480223c7cb8bed81d2d849c5effb-d_640x360", "426892943": "https://i.vimeocdn.com/video/905515293-b77f59feeef094bf9a0a2d45663515db62fbfc524efe1e2f738f06a4dfb056f8-d_640x360", "428281418": "https://i.vimeocdn.com/video/907618206-c4d59f6acf3145c43f7996f7bd77652155c3533c75a313ada69bd2f7a4d6ef41-d_640x360", "428544742": "https://i.vimeocdn.com/video/908029373-5e468e06dcb496660b20143f9bcd708a25cd95d53d2c6ad1cc510854c54a81a8-d_640x360"};
+function go(j){gi=(j+gal.length)%gal.length;const di=$('di');let dv=$('dv');if(!dv){dv=document.createElement('iframe');dv.id='dv';dv.allow='autoplay; fullscreen; picture-in-picture';dv.setAttribute('allowfullscreen','');dv.title='Video del proyecto';di.parentElement.insertBefore(dv,di)}
+let lv=$('lv');if(!lv){lv=document.createElement('video');lv.id='lv';lv.muted=true;lv.preload='none';lv.loop=true;lv.playsInline=true;lv.controls=true;lv.setAttribute('playsinline','');di.parentElement.insertBefore(lv,di)}
+if(gal[gi].startsWith('mp4:')){const u=gal[gi].slice(4);di.style.display='none';dv.style.display='none';dv.src='about:blank';lv.style.display='';if(!lv.src.endsWith(u)){lv.poster='img/full/'+u.split('/').pop().replace('.mp4','.webp');lv.src=u}lv.play().catch(()=>{});$('dk').textContent=gal.length>1?`${gi+1} / ${gal.length}`:'';$('ds').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===gi));return}
+lv.pause();lv.style.display='none';
+if(gal[gi].startsWith('vimeo:')){di.style.display='none';dv.style.display='';dv.src='https://player.vimeo.com/video/'+gal[gi].slice(6)+'?autoplay=1&muted=1&dnt=1&title=0&byline=0&portrait=0&color=ff5a1f';$('dk').textContent=gal.length>1?`${gi+1} / ${gal.length}`:'';$('ds').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===gi));return}
+dv.style.display='none';dv.src='about:blank';di.style.display='';di.classList.add('ld');const im=new Image();const gs=av(gal[gi]);im.onload=im.onerror=()=>{di.src=gs;di.alt=gt+' · imagen '+(gi+1);di.classList.remove('ld')};im.src=gs;
+$('dk').textContent=gal.length>1?`${gi+1} / ${gal.length}`:'';
+$('ds').querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-current',k===gi);if(k===gi)b.scrollIntoView({block:'nearest',inline:'nearest'})});}
+$('dp').addEventListener('click',()=>go(gi-1));$('dn').addEventListener('click',()=>go(gi+1));
+$('ds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.j)});
+dlg.addEventListener('keydown',e=>{if(gal.length<2)return;if(e.key==='ArrowRight')go(gi+1);if(e.key==='ArrowLeft')go(gi-1)});
+let sx=0;$('di').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('di').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40&&gal.length>1)go(gi+(dx<0?1:-1))});
+$('dx').addEventListener('click',()=>dlg.close());dlg.addEventListener('close',()=>{const dv=$('dv');if(dv)dv.src='about:blank';const lv=$('lv');if(lv)lv.pause()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const areas=[
+{t:'Coordinación BIM',l:['Modelos federados en Revit y Navisworks','Detección y gestión de interferencias','Objetos paramétricos en GDL e IFC']},
+{t:'Obra y oficina técnica',l:['Supervisión en terreno y control de calidad','Cubicaciones, presupuestos y valorizaciones','Control de avance y estados de pago']},
+{t:'Industria y energía',l:['Modelación de proyectos solares y de biomasa','Proyectos industriales','Coordinación entre ingeniería y construcción']},
+{t:'IA, datos y digital',l:['Python y análisis de datos (diplomado en curso)','Dashboards en Power BI','Web, visualización 3D y prototipos con Arduino']}];
+$('areaGrid').innerHTML=areas.map(a=>`<div class="nota"><h3>${a.t}</h3><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const tl=[
+{y:'2026 – hoy',t:'Constructora Interhaus · Modelador BIM Obras Civiles',d:'Objetos paramétricos en GDL mediante script, gestión de materiales de obra con aplicaciones desarrolladas a medida y estudio de propuestas de obras civiles con modelos IFC.'},
+{y:'2024 – 2025',t:'NeoFloor SpA · Constructor, oficina técnica y coordinación BIM',d:'Supervisión de obra, cubicaciones y valorizaciones, revisión de documentación técnica y resolución de interferencias en terreno.'},
+{y:'2024',t:'Color Stone · Coordinador de proyecto web y visualización 3D',d:'Sitio WordPress con catálogo de muestras modelado en Archicad y renderizado en Lumion.'},
+{y:'2020 – 2024',t:'Consultor independiente · Coordinador y modelador BIM',d:'Coordinación de modelos multidisciplinarios, cubicaciones, presupuestos, informes técnicos y modelos As-Built.'},
+{y:'2016 – 2020',t:'Wins Design SpA · Coordinador de proyectos y BIM',d:'Habilitación comercial y retail, supervisión de obras y recepción; prototipos con impresión 3D y automatización con Arduino.'},
+{y:'2011 – 2015',t:'Britec Energía Solar · Administrador de proyectos y modelador BIM',d:'Modelos BIM de proyectos de energía, adquisiciones, estados de pago y control documental.'}];
+$('tlList').innerHTML=tl.map(e=>{const[c,...r]=e.t.split(' · ');return `<tr><td class="yr">${e.y}</td><td><h3>${c}</h3><span>${r.join(' · ')}</span></td><td>${e.d}</td></tr>`}).join('');
+const edu=[['Diplomado en Python &amp; Data Analytics','Universidad Andrés Bello · En curso'],['Ingeniería en Construcción','Duoc UC · Titulado'],['Dibujante Arquitectónico y Estructural','Duoc UC · Titulado']];
+$('edu').innerHTML=edu.map(e=>`<li><h3>${e[0]}</h3><span>${e[1]}</span></li>`).join('');
+$('tools').innerHTML=['Revit','Navisworks','Archicad','GDL','AutoCAD','IFC','Lumion','Python','Power BI','Excel avanzado','MS Project','Odoo ERP','WordPress','Arduino','Impresión 3D'].map(t=>`<span>${t}</span>`).join('');
+
+const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e)+(k===1?s:'');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.id==='figs')e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{if(el.classList.contains('card'))el.style.transitionDelay=(+el.dataset.n%3)*90+'ms';io.observe(el)});
+}
+</script>
+<script>
+(()=>{
+
+const S=6,C=.866,cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-cl(t),3);
+const P=(x,y,z=0)=>[((x-y)*C*S).toFixed(1),((x+y)*.5*S-z*S).toFixed(1)];
+const pts=a=>a.map(p=>P(...p).join(',')).join(' ');
+const poly=(a,f,st='none',sw=.6,ex='')=>`<polygon points="${pts(a)}" fill="${f}" stroke="${st}" stroke-width="${sw}" ${ex}/>`;
+const rect=(x,y,w,d,f,z=0,st='none')=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],f,st);
+function box(x,y,w,d,h,top,l,r,st='#c4cac6'){if(h<=.02)return'';return poly([[x,y+d,0],[x+w,y+d,0],[x+w,y+d,h],[x,y+d,h]],l,st)+poly([[x+w,y,0],[x+w,y+d,0],[x+w,y+d,h],[x+w,y,h]],r,st)+poly([[x,y,h],[x+w,y,h],[x+w,y+d,h],[x,y+d,h]],top,st)}
+function house(x,y,w,d,h,roof){if(h<=.02)return'';const m=y+d/2,rh=h+1.6*h/2.4;return box(x,y,w,d,h,'#f4f1ea','#ebe6dc','#d9d3c6')+poly([[x,y,h],[x+w,y,h],[x+w,m,rh],[x,m,rh]],roof,'#9b6e5b')+poly([[x,m,rh],[x+w,m,rh],[x+w,y+d,h],[x,y+d,h]],roof,'#9b6e5b','.6','style="filter:brightness(.85)"')+poly([[x+w,y,h],[x+w,y+d,h],[x+w,m,rh]],'#e4ded2','#c4cac6')}
+function cyl(x,y,r,h,top='#ffffff',g='cg'){if(h<=.02)return'';const[cx,cy]=P(x,y,0).map(Number),[,ty]=P(x,y,h).map(Number),rx=r*S*1.2247,ry=r*S*.7071;return`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#lg-${g})"/><rect x="${cx-rx}" y="${ty}" width="${2*rx}" height="${cy-ty}" fill="url(#lg-${g})"/><ellipse cx="${cx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="${top}" stroke="#c4cac6" stroke-width=".6"/>`}
+const boxZ=(x,y,w,d,h,z,top,l,r,st='#c4cac6')=>h<=.02?'':poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],l,st)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],r,st)+poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top,st);
+const fL=(x,y,d,u0,u1,z0,z1,c)=>poly([[x+u0,y+d,z0],[x+u1,y+d,z0],[x+u1,y+d,z1],[x+u0,y+d,z1]],c);
+const fR=(x,w,y,u0,u1,z0,z1,c)=>poly([[x+w,y+u0,z0],[x+w,y+u1,z0],[x+w,y+u1,z1],[x+w,y+u0,z1]],c);
+const SA=.55,SB=.38,SHC='rgba(38,52,46,.2)';
+function shBox(x,y,w,d,h){if(h<=.02)return'';const a=h*SA,b=h*SB;return poly([[x,y+d,0],[x,y,0],[x+a,y-b,0],[x+w+a,y-b,0],[x+w+a,y+d-b,0],[x+w,y+d,0]],SHC)}
+function shCyl(x,y,r,h){if(h<=.02)return'';const a=h*SA,b=h*SB,[c1x,c1y]=P(x,y).map(Number),[c2x,c2y]=P(x+a,y-b).map(Number),rx=r*S*1.2247,ry=r*S*.7071,an=Math.atan2(c2y-c1y,c2x-c1x)+Math.PI/2,ox=Math.cos(an)*rx,oy=Math.sin(an)*ry;return`<g fill="${SHC}"><ellipse cx="${c2x}" cy="${c2y}" rx="${rx}" ry="${ry}"/><polygon points="${c1x+ox},${c1y+oy} ${c2x+ox},${c2y+oy} ${c2x-ox},${c2y-oy} ${c1x-ox},${c1y-oy}"/></g>`}
+function ribs(x,y,r,h,n=9,col='rgba(120,130,125,.35)'){if(h<=.02)return'';const[cx,cy]=P(x,y,0).map(Number),[,ty]=P(x,y,h).map(Number),rx=r*S*1.2247,ry=r*S*.7071;let o='';for(let i=1;i<n;i++){const k=-1+2*i/n,yy=ry*Math.sqrt(1-k*k);o+=`<line x1="${cx+rx*k}" y1="${ty+yy}" x2="${cx+rx*k}" y2="${cy+yy}" stroke="${col}" stroke-width=".7"/>`}for(let j=1;j<4;j++){const yb=cy-(cy-ty)*j/4;o+=`<path d="M${cx-rx} ${yb} A${rx} ${ry} 0 0 0 ${cx+rx} ${yb}" fill="none" stroke="${col}" stroke-width=".6"/>`}return o}
+function cone(x,y,r,h,ch,c='#dfe3e6'){if(h<=.02)return'';const[cx,ty]=P(x,y,h).map(Number),[,ay]=P(x,y,h+ch).map(Number),rx=r*S*1.2247,ry=r*S*.7071;return`<path d="M${cx-rx} ${ty} A${rx} ${ry} 0 0 0 ${cx+rx} ${ty} L${cx} ${ay} Z" fill="url(#lg-mg)" stroke="#c4cac6" stroke-width=".6"/>`}
+function pole(x,y,h){const[bx,by]=P(x,y,0).map(Number),[tx,ty]=P(x,y,h).map(Number),[ax,ay]=P(x-1.2,y,h-.6).map(Number),[cx2,cy2]=P(x+1.2,y,h-.6).map(Number);return`<ellipse cx="${bx+2}" cy="${by+1}" rx="3" ry="1.2" fill="${SHC}"/><line x1="${bx}" y1="${by}" x2="${tx}" y2="${ty}" stroke="#6d5c48" stroke-width="1.6"/><line x1="${ax}" y1="${ay}" x2="${cx2}" y2="${cy2}" stroke="#6d5c48" stroke-width="1.2"/>`}
+function shadow(x,y,rx,ry){const[cx,cy]=P(x,y,0).map(Number);return`<ellipse cx="${cx+rx*.5}" cy="${cy+1}" rx="${rx}" ry="${ry}" fill="rgba(30,50,40,.16)"/>`}
+const shd=(c,f)=>'#'+[1,3,5].map(k=>Math.round(Math.min(255,parseInt(c.substr(k,2),16)*f)).toString(16).padStart(2,'0')).join('');
+const TC=[['#9ccf7f','#6fa95c','#4a8348','#2f5f36'],['#b4cf7a','#8bae55','#66893f','#45612c'],['#8fc69a','#5f9f72','#3f7d56','#295a3d']];
+function treeSh(x,y,hh,rw){const[c1x,c1y]=P(x,y).map(Number),[c2x,c2y]=P(x+hh*SA,y-hh*SB).map(Number);return`<ellipse cx="${(c1x+c2x)/2}" cy="${(c1y+c2y)/2+1}" rx="${Math.hypot(c2x-c1x,c2y-c1y)/2+rw}" ry="${rw*.55}" transform="rotate(${Math.atan2(c2y-c1y,c2x-c1x)*57.3} ${(c1x+c2x)/2} ${(c1y+c2y)/2+1})" fill="rgba(30,48,38,.22)"/>`}
+function poplar(x,y,g,t,i){if(g<=0)return'';const[cx,cy]=P(x,y,0).map(Number),h=4.8*g*S,w=.95*S*g,sw=Math.sin(t/900+i*.7)*1.3*g,c=TC[i%3];let o=treeSh(x,y,4.8*g,w)+`<path d="M${cx-1} ${cy} L${cx+sw*.3} ${cy-h*.4} L${cx+1} ${cy} Z" fill="#6a5843"/>`;
+ const L=[[.30,1,.22],[.45,.95,.22],[.6,.85,.2],[.74,.68,.17],[.86,.45,.13]];
+ L.forEach(([z,k,ry],j)=>{const yy=cy-h*z,xx=cx+sw*z;o+=`<ellipse cx="${xx+w*.12}" cy="${yy+1}" rx="${w*k}" ry="${h*ry}" fill="${c[3]}"/><ellipse cx="${xx}" cy="${yy}" rx="${w*k*.96}" ry="${h*ry*.96}" fill="${c[2]}"/><ellipse cx="${xx-w*k*.25}" cy="${yy-h*ry*.15}" rx="${w*k*.62}" ry="${h*ry*.75}" fill="${c[1]}"/><ellipse cx="${xx-w*k*.45}" cy="${yy-h*ry*.35}" rx="${w*k*.25}" ry="${h*ry*.35}" fill="${c[0]}" opacity=".9"/>`});
+ return o}
+function roundT(x,y,g,t,i,s=1){if(g<=0)return'';const[cx,cy]=P(x,y,0).map(Number),r=1.7*S*g*s,sw=Math.sin(t/1100+i)*.9*g,c=TC[(i+1)%3];let o=treeSh(x,y,3.6*g*s,r)+`<path d="M${cx-1.6} ${cy} L${cx-.6} ${cy-r*1.3} L${cx-r*.5} ${cy-r*1.7} M${cx+.6} ${cy-r*1.1} L${cx+r*.45} ${cy-r*1.6}" stroke="#6a5843" stroke-width="1.6" fill="none"/><path d="M${cx-1.6} ${cy} L${cx} ${cy-r*1.4} L${cx+1.6} ${cy} Z" fill="#6a5843"/>`;
+ const B=[[0,0,1],[-.55,.15,.7],[.55,.2,.72],[-.3,-.45,.68],[.35,-.4,.62],[0,.35,.7]];const cy0=cy-r*1.65;
+ B.forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r+r*.08}" cy="${cy0+dy*r+1.2}" r="${r*k}" fill="${c[3]}"/>`);
+ B.forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r}" cy="${cy0+dy*r}" r="${r*k*.95}" fill="${c[2]}"/>`);
+ B.forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r-r*k*.22}" cy="${cy0+dy*r-r*k*.22}" r="${r*k*.6}" fill="${c[1]}"/>`);
+ B.slice(0,4).forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r-r*k*.42}" cy="${cy0+dy*r-r*k*.42}" r="${r*k*.22}" fill="${c[0]}"/>`);
+ return o}
+function wheel(x,y,z){const[cx,cy]=P(x,y,z).map(Number);return`<ellipse cx="${cx}" cy="${cy}" rx="${.34*S}" ry="${.42*S}" fill="#222"/><ellipse cx="${cx}" cy="${cy}" rx="${.15*S}" ry="${.19*S}" fill="#888"/>`}
+function vehicle(x,y,len,dir,col,kind){const w=1.5,fr=dir>0?x+len:x,bk=dir>0?x:x+len,sgn=dir>0?1:-1;let o='';
+ const[s1x,s1y]=P(x+.3,y-.2).map(Number),[s2x,s2y]=P(x+len+.6,y-.6).map(Number);o+=`<polygon points="${pts([[x,y+w,0],[x,y,0],[x+.7,y-.5,0],[x+len+.7,y-.5,0],[x+len+.7,y+w-.5,0],[x+len,y+w,0]])}" fill="rgba(20,30,25,.28)"/>`;
+ const W=(ax)=>wheel(ax,y+w,.32);
+ if(!kind){// auto
+  o+=W(x+.65)+W(x+len-.65);
+  o+=boxZ(x,y,len,w,.55,.22,col,shd(col,.86),shd(col,.72),shd(col,.6));
+  const c0=x+(dir>0?.55:.9),cl2=len-1.45;o+=boxZ(c0,y+.12,cl2,w-.24,.48,.77,shd(col,1.04),'#3b4a56','#2d3a44',shd(col,.6));
+  o+=fL(c0,y+.12,w-.24,.25,cl2-.25,.82,1.18,'#5c7384');
+  const hx=fr-(dir>0?.05:-.05);o+=`<circle cx="${P(hx,y+w-.25,.55)[0]}" cy="${P(hx,y+w-.25,.55)[1]}" r="1.4" fill="#fff6c8"/><circle cx="${P(bk,y+w-.25,.55)[0]}" cy="${P(bk,y+w-.25,.55)[1]}" r="1.3" fill="#d23a2a"/>`;
+ }else{// camión: cabina + carro (astillas si kind==2)
+  const cab=1.7,cx0=dir>0?x+len-cab:x,bx0=dir>0?x:x+cab+.15,bl=len-cab-.15;
+  o+=W(bx0+.6)+W(bx0+1.5)+W(bx0+bl-.7)+W(dir>0?x+len-.6:x+.6);
+  o+=boxZ(x,y+.1,len,w-.2,.2,.3,'#555','#3d3d3d','#333','#333');
+  o+=boxZ(cx0,y,cab,w,1.85,.35,col,shd(col,.88),shd(col,.74),shd(col,.6));
+  o+=(dir>0?fR(cx0,cab,y,.15,w-.15,1.25,2.0,'#4d6474'):'')+fL(cx0,y,w,.2,cab-.2,1.3,1.95,'#5c7384');
+  if(kind==2){o+=boxZ(bx0,y,bl,w,1.5,.5,'#8a6b47','#7c7f80','#6c6f70','#5a5d5e');const[ax,ay]=P(bx0+bl*.5,y+w*.5,2.0).map(Number);o+=`<ellipse cx="${ax}" cy="${ay}" rx="${bl*S*.42}" ry="${w*S*.35}" fill="#a07c52"/><ellipse cx="${ax-3}" cy="${ay-1}" rx="${bl*S*.25}" ry="${w*S*.2}" fill="#b8936a"/>`}
+  else{o+=boxZ(bx0,y,bl,w,2.1,.5,'#f6f6f4','#e8eae8','#d6d9d7','#c4cac6')+fL(bx0,y,w,.2,bl-.2,1.1,1.35,col)}
+  const hx=fr;o+=`<circle cx="${P(hx,y+w-.25,.7)[0]}" cy="${P(hx,y+w-.25,.7)[1]}" r="1.5" fill="#fff6c8"/>`;
+ }
+ return o}
+// layout (grilla); ruta a lo largo de y=63..70
+const A=[6,57],B=[92,57],Cc=[78,6];
+const per=[];const lineT=(p,q,n,k,o=0)=>{for(let i=0;i<=n;i++){const t=i/n;per.push({x:p[0]+(q[0]-p[0])*t,y:p[1]+(q[1]-p[1])*t+o,k:k+t})}};
+lineT([4,59],[76,3.5],24,0);lineT([80,4],[94,59],16,1);lineT([2,61],[100,61],34,.5);lineT([52,51],[86,51],12,1.2);lineT([12,52],[38,52],9,1.4);
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+const roundTs=[];[[-6,74,1],[2,80,1.2],[10,92,1],[24,90,1.3],[30,76,.9],[58,80,1.1],[66,88,1],[86,78,1.2],[100,86,1],[106,74,.9],[-6,20,1.1],[-4,34,1],[100,6,1.2],[104,30,1],[106,46,1.1],[40,-6,1],[60,-7,1.2],[18,-6,.9]].forEach(([x,y,s])=>roundTs.push({x,y,s}));
+for(let i=0;i<10;i++)roundTs.push({x:-8+rnd()*12,y:46+rnd()*14,s:.7+rnd()*.5});
+const blot=[];for(let i=0;i<22;i++){let a=rnd(),b=rnd();if(a+b>1){a=1-a;b=1-b}blot.push([A[0]+(Cc[0]-A[0])*a+(B[0]-A[0])*b,A[1]+(Cc[1]-A[1])*a+(B[1]-A[1])*b,6+rnd()*12])}
+const bush=[];for(let i=0;i<40;i++){const k=rnd();const e=i%2?[[10,55],[75,6]]:[[80,7],[91,55]];bush.push([e[0][0]+(e[1][0]-e[0][0])*k+(rnd()-.5)*2,e[0][1]+(e[1][1]-e[0][1])*k+(rnd()-.5)*2+1.5,3+rnd()*4])}
+const X0=-10,X1=110,Y0=-10,Y1=96;
+const tufts=[];for(let i=0;i<260;i++){const x=X0+1+rnd()*(X1-X0-2),y=Y0+1+rnd()*(Y1-Y0-2);if(y>61.5&&y<71.5)continue;if(x>34&&x<66&&y>18&&y<51)continue;const k=rnd();tufts.push([x,y,k,k<.06?'#f2d34f':k<.12?'#ffffff':['#6f9c55','#86b169','#5c8a49'][i%3]])}
+const houses=[[0,74,5,4,2.4,'#c9826a'],[7,77,4,4,2.2,'#b8735c'],[14,84,6,4,2.6,'#c9826a'],[2,86,4,5,2.2,'#a86b58'],[20,75,5,3.5,2.2,'#b8735c'],[80,84,5,4,2.4,'#c9826a'],[92,80,4,4,2.2,'#a86b58']];
+const gsilos=[[38,79],[43,79],[48,79],[38,85],[43,85],[48,85]];
+const fields=[[-8,-8,38,46,'#cfe0bf',0],[30,-8,48,12,'#dde8c9',1],[94,-8,16,66,'#c9dcb6',1],[-8,40,13,18,'#d8e5c6',0],[56,72,26,22,'#d9e2c4',1],[96,72,14,22,'#cddfba',0]];
+const route=[[43,72],[43,61],[43,50],[38.5,47]];
+const svg=document.getElementById('lg-isvg');
+const defs=`<defs><linearGradient id="lg-cg" x1="0" x2="1"><stop offset="0" stop-color="#e4e8e5"/><stop offset=".55" stop-color="#fbfcfb"/><stop offset="1" stop-color="#cdd3cf"/></linearGradient><linearGradient id="lg-mg" x1="0" x2="1"><stop offset="0" stop-color="#d7dbd8"/><stop offset=".55" stop-color="#eef0ee"/><stop offset="1" stop-color="#bfc5c1"/></linearGradient><linearGradient id="lg-tg" x1="0" x2="1"><stop offset="0" stop-color="#8cc47c"/><stop offset="1" stop-color="#4f8f55"/></linearGradient><radialGradient id="lg-rg" cx=".35" cy=".35"><stop offset="0" stop-color="#9fcf86"/><stop offset="1" stop-color="#5a9a5a"/></radialGradient><radialGradient id="lg-rg1" cx=".35" cy=".35"><stop offset="0" stop-color="#b6cf7c"/><stop offset="1" stop-color="#6f8f45"/></radialGradient><radialGradient id="lg-rg2" cx=".35" cy=".35"><stop offset="0" stop-color="#87c08f"/><stop offset="1" stop-color="#3f7c56"/></radialGradient><linearGradient id="lg-tg1" x1="0" x2="1"><stop offset="0" stop-color="#9ccc7a"/><stop offset="1" stop-color="#5b8f45"/></linearGradient><linearGradient id="lg-tg2" x1="0" x2="1"><stop offset="0" stop-color="#7cb98a"/><stop offset="1" stop-color="#3e7a52"/></linearGradient><filter id="lg-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .24  0 0 0 0 .14  1.8 0 0 0 -.75"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="lg-patch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .7  0 0 0 0 .4  2.2 0 0 0 -1"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="lg-soil" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .1  2 0 0 0 -.8"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="lg-bl"><feGaussianBlur stdDeviation="18"/></filter><filter id="lg-gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="lg-sm"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="lg-slab"><polygon points="${pts([[X0,Y0,0],[X1,Y0,0],[X1,Y1,0],[X0,Y1,0]])}"/></clipPath><radialGradient id="lg-cs"><stop offset="0" stop-color="#1c3328" stop-opacity=".16"/><stop offset="1" stop-color="#1c3328" stop-opacity="0"/></radialGradient></defs>`;
+const txt=[['Terreno','El lote junto a la ruta, entre potreros, viviendas y silos vecinos.'],['Cortina vegetal','Hileras de álamos y cerco que bordean el perímetro.'],['Planta','Edificios, silo, estanques y patio de maniobras.'],['Acceso','Recorrido de camiones desde la ruta hasta la planta.']];
+let gb,gd,bkey='';
+function draw(p,t){
+ if(!gb){svg.innerHTML=defs+'<g id="lg-gb"></g><g id="lg-gd"></g>';gb=svg.querySelector('#lg-gb');gd=svg.querySelector('#lg-gd')}
+ const e1=ease(p*4),e2=cl(p*4-1),e3=cl(p*4-2),e4=cl(p*4-3),g1=ease(p*4*1.3-.3);
+ let h='';
+ const key=[e1,g1,cl(e3*3)].map(v=>v.toFixed(3)).join();const doBase=key!==bkey;bkey=key;
+ if(doBase){
+ // losa con estratos de suelo
+ const T=9*e1,L=[[0,'#9cc28a',1.2],[1.2,'#b99a72',5],[6.2,'#9a7b5a',T]];
+ h+=`<g opacity="${cl(e1*1.5)}" transform="translate(0,${(1-e1)*60})">`;
+ L.forEach(([a,c,b])=>{const z0=-a,z1=-Math.min(T,a+b);if(z1>=z0)return;h+=poly([[X0,Y1,z0],[X1,Y1,z0],[X1,Y1,z1],[X0,Y1,z1]],c)+poly([[X1,Y0,z0],[X1,Y1,z0],[X1,Y1,z1],[X1,Y0,z1]],c,'none',0,'style="filter:brightness(.88)"')});
+ for(let i=0;i<14;i++){const x=X0+8+i*8.3,z=-2-((i*37)%5);h+=`<circle cx="${P(x,Y1,z)[0]}" cy="${P(x,Y1,z)[1]}" r="${1.2+(i%3)*.6}" fill="#7d6448" opacity=".5"/>`}
+ h+=rect(X0,Y0,X1-X0,Y1-Y0,'#e6eedc','0','#cfd9c4');
+ // potreros con surcos
+ fields.forEach(([x,y,w,d,c,o],i)=>{const g=ease(g1*1.4-i*.08);if(g<=0)return;h+=`<g opacity="${g}">`+rect(x,y,w,d,c);const n=Math.floor((o?w:d)/2.2);for(let j=1;j<n;j++){const a=o?[[x+j*2.2,y,0],[x+j*2.2,y+d,0]]:[[x,y+j*2.2,0],[x+w,y+j*2.2,0]];h+=`<polyline points="${pts(a)}" stroke="#ffffff" stroke-opacity=".55" stroke-width=".8" fill="none"/>`}h+='</g>'});
+ // lote
+ h+=poly([[...A,0],[...Cc,0],[...B,0]],'#eaf1e3','#cbd9c6');
+ blot.forEach(([x,y,rx])=>h+=`<ellipse cx="${P(x,y)[0]}" cy="${P(x,y)[1]}" rx="${rx}" ry="${rx*.4}" fill="#d9e8cc" opacity=".8"/>`);
+ // ruta + bermas
+ h+=rect(X0,62,X1-X0,1,'#e8e2d2')+rect(X0,63,X1-X0,7,'#c4c9cd')+rect(X0,70,X1-X0,1,'#e8e2d2');
+ h+=`<polyline points="${pts([[X0,66.5,0],[X1,66.5,0]])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="10 9" fill="none"/>`;
+ h+=`<polyline points="${pts([[X0,63.4,0],[X1,63.4,0]])}" stroke="#fff" stroke-width=".8" fill="none"/><polyline points="${pts([[X0,69.6,0],[X1,69.6,0]])}" stroke="#fff" stroke-width=".8" fill="none"/>`;
+ // tierra del otro lado
+ h+=poly([[-6,72,0],[32,72,0],[32,94,0],[-6,94,0]],'#ece4d2')+poly([[34,74,0],[54,74,0],[54,92,0],[34,92,0]],'#e3dccb');
+ // caminos interiores (acceso y patio)
+ const e3a=cl(e3*3);if(e3a>0){h+=`<g opacity="${e3a}">`+poly([[40,62,0],[46,62,0],[46,50,0],[64,50,0],[64,44,0],[42,44,0],[42,26,0],[36,26,0],[36,50,0],[40,50,0]],'#c3c8cb','#b0b6b9')+'</g>'}
+ // pasto y flores
+ if(g1>.3){h+=`<g opacity="${cl((g1-.3)*2)}">`;tufts.forEach(([x,y,k,c])=>{const[cx,cy]=P(x,y).map(Number);if(k<.12){h+=`<circle cx="${cx}" cy="${cy-1}" r="1.1" fill="${c}"/>`;return}const q=2.5+k*3;h+=`<path d="M${cx-2} ${cy} q.5 ${-q} -1.5 ${-q-1.5} M${cx} ${cy} q0 ${-q-1} .5 ${-q-2.5} M${cx+2} ${cy} q-.4 ${-q} 1.6 ${-q-1}" stroke="${c}" stroke-width=".9" fill="none" stroke-linecap="round"/>`});h+='</g>'}
+ // texturas
+ h+=`<polygon points="${pts([[X0,Y0,0],[X1,Y0,0],[X1,Y1,0],[X0,Y1,0]])}" fill="#000" filter="url(#lg-patch)" opacity=".45"/>`;
+ h+=`<polygon points="${pts([[X0,Y0,0],[X1,Y0,0],[X1,Y1,0],[X0,Y1,0]])}" fill="#000" filter="url(#lg-grain)" opacity=".32"/>`;
+ h+=`<polygon points="${pts([[X0,Y1,0],[X1,Y1,0],[X1,Y1,-T],[X0,Y1,-T]])}" fill="#000" filter="url(#lg-soil)" opacity=".7"/><polygon points="${pts([[X1,Y0,0],[X1,Y1,0],[X1,Y1,-T],[X1,Y0,-T]])}" fill="#000" filter="url(#lg-soil)" opacity=".8"/>`;
+ h+=`<polygon points="${pts([[X0,Y1,0],[X1,Y1,0],[X1,Y1,-1.3],[X0,Y1,-1.3]])}" fill="#7fae6c" opacity=".6"/><polygon points="${pts([[X1,Y0,0],[X1,Y1,0],[X1,Y1,-1.3],[X1,Y0,-1.3]])}" fill="#6f9c5e" opacity=".6"/>`;
+ h+='</g>';
+ const sh=P(50,43,-14).map(Number);gb.innerHTML=`<ellipse cx="${sh[0]}" cy="${sh[1]+60}" rx="560" ry="120" fill="rgba(30,40,35,${.35*e1})" filter="url(#lg-bl)"/>`+h;
+ }
+ h='';
+ const items=[],shs=[];
+ // entorno
+ roundTs.forEach((r,i)=>items.push({d:r.x+r.y,s:roundT(r.x,r.y,ease(g1*1.5-.3-(i%6)*.05),t,i,r.s)}));
+ houses.forEach(([x,y,w,d,hh,c],i)=>{const H=hh*ease(g1*1.6-.4-i*.05);shs.push(shBox(x,y,w,d,H*1.3));let o=house(x,y,w,d,H,c);if(H>1)o+=fL(x,y,d,w*.6,w*.6+.9,0,H*.7,'#8a6a55')+fL(x,y,d,w*.15,w*.15+1,H*.4,H*.75,'#8fa3ae')+fR(x,w,y,d*.3,d*.3+1,H*.4,H*.75,'#8fa3ae');items.push({d:x+y+w,s:o})});
+ gsilos.forEach(([x,y],i)=>{const H=6.5*ease(g1*1.6-.5-i*.04);shs.push(shCyl(x,y,2.2,H));items.push({d:x+y,s:cyl(x,y,2.2,H,'#e9ecef','mg')+ribs(x,y,2.2,H,10)+cone(x,y,2.2,H,1.6*H/6.5)})});
+ if(g1>0){for(let i=0;i<9;i++){const x=-6+i*14;items.push({d:x+71.5,s:pole(x,71.5,7.5*ease(g1*1.6-.5))})}const ph=7.5*ease(g1*1.6-.5);if(ph>1){let w='';for(let i=0;i<8;i++){const[ax,ay]=P(-6+i*14,71.5,ph-.6).map(Number),[bx,by]=P(-6+(i+1)*14,71.5,ph-.6).map(Number);for(const o of[-5,5])w+=`<path d="M${ax+o} ${ay} Q${(ax+bx)/2+o} ${(ay+by)/2+9} ${bx+o} ${by}" fill="none" stroke="#4b4f4d" stroke-width=".6" opacity=".7"/>`}items.push({d:999,s:w})}}
+ bush.forEach(([x,y,z],i)=>{const g=ease(e2*2-.4);if(g<=0||(x>40&&x<72&&y<34&&y>8))return;const[cx,cy]=P(x,y).map(Number);items.push({d:x+y,s:`<ellipse cx="${cx}" cy="${cy-2*g}" rx="${z*g}" ry="${z*.65*g}" fill="${['#7fae6a','#6c9c5b','#93bb74'][i%3]}"/>`})});
+ // cerco
+ if(e2>0){const fp=[[8,56],[76,5],[90,56],[8,56]];let s='';for(let i=0;i<3;i++){const a=fp[i],b=fp[i+1],k=cl(e2*1.6-i*.25);if(k<=0)continue;const e=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];const n=Math.floor(Math.hypot(e[0]-a[0],e[1]-a[1])/3);for(let j=0;j<=n;j++){const u=j/Math.max(n,1),px=a[0]+(e[0]-a[0])*u,py=a[1]+(e[1]-a[1])*u;s+=`<polyline points="${pts([[px,py,0],[px,py,1]])}" stroke="#6b6255" stroke-width="1"/>`}s+=`<polyline points="${pts([[...a,.8],[...e,.8]])}" stroke="#5d6b64" stroke-width="1" fill="none"/>`}h+=s}
+ per.forEach((q,i)=>items.push({d:q.x+q.y,s:poplar(q.x,q.y,ease(e2*2.4-q.k*.6),t,i)}));
+ // planta (distribución según vista aérea)
+ const r=k=>ease(e3*2.2-k);
+ {const H=7*r(0);shs.push(shBox(42,26,13,8,H));let b=box(42,26,13,8,H,'#ffffff','#eef0ee','#dfe3e0');if(H>1){for(let i=0;i<6;i++)b+=fL(42,26,8,1+i*2,2.1+i*2,H*.55,H*.75,'#8fa3ae');b+=fR(42,13,26,1.2,3.6,0,H*.5,'#cfd5d9')+fR(42,13,26,4.6,7,0,H*.5,'#cfd5d9');for(let i=1;i<6;i++){b+=`<polyline points="${pts([[55,27.2,H*.5*i/6],[55,29.6,H*.5*i/6]])}" stroke="#b5bcc0" stroke-width=".5"/><polyline points="${pts([[55,30.6,H*.5*i/6],[55,33,H*.5*i/6]])}" stroke="#b5bcc0" stroke-width=".5"/>`}b+=`<polygon points="${pts([[42.3,26.3,H],[54.7,26.3,H],[54.7,33.7,H],[42.3,33.7,H]])}" fill="none" stroke="#d5dad7" stroke-width="1.4"/>`+boxZ(45,28,2,2,.9,H,'#f2f4f3','#dfe3e1','#cfd4d1')+boxZ(48,28,2,2,.9,H,'#f2f4f3','#dfe3e1','#cfd4d1')+boxZ(51,29,1.5,3,.6,H,'#f2f4f3','#dfe3e1','#cfd4d1')}items.push({d:42+26+3,s:b})}
+ {const H=4.5*r(.2);shs.push(shBox(42,35,8,6,H));let b=box(42,35,8,6,H,'#ffffff','#eef0ee','#dfe3e0');if(H>1){for(let i=0;i<3;i++)b+=fL(42,35,6,1+i*2.4,2.4+i*2.4,H*.5,H*.75,'#8fa3ae');b+=fR(42,8,35,1.5,4,0,H*.62,'#cfd5d9')}items.push({d:42+35+3,s:b})}
+ shs.push(shBox(57,20,7,5,3.4*r(.3)));items.push({d:57+20,s:box(57,20,7,5,3.4*r(.3),'#a9d6dd','#c7e6ea','#93c3cb')+(r(.3)>.5?fL(57,20,5,1,3,0,2.2,'#7fb3bd')+fR(57,7,20,1,4,1.6,2.6,'#86b9c2'):'')});
+ // estructura caldera (marco)
+ const fh=10*r(.35);shs.push(shBox(56,26,8,9,fh*.85));if(fh>0){let s=box(56,26,8,9,.4,'#d3d8d5','#c9cfcb','#bfc5c1');for(const[x,y]of[[56,26],[64,26],[56,35],[64,35]])s+=`<polyline points="${pts([[x,y,0],[x,y,fh]])}" stroke="#6b7671" stroke-width="1.6"/>`;for(const z of[fh*.5,fh])s+=`<polygon points="${pts([[56,26,z],[64,26,z],[64,35,z],[56,35,z]])}" fill="none" stroke="#6b7671" stroke-width="1.2"/>`;s+=box(58,28,4,4,fh*.8,'#8d9893','#a1aba6','#7d8883');items.push({d:60+30,s})}
+ shs.push(shCyl(61,29,.8,18*r(.5)));items.push({d:61+29,s:cyl(61,29,.8,18*r(.5),'#e9ecea')+(r(.5)>.9?`<ellipse cx="${P(61,29,18)[0]}" cy="${P(61,29,18)[1]}" rx="5" ry="2.8" fill="#55605b"/>`:'')});
+ {const H=8.5*r(.4);shs.push(shCyl(52.5,40,3.3,H));let o=cyl(52.5,40,3.3,H)+ribs(52.5,40,3.3,H,12)+cone(52.5,40,3.3,H,1.6*r(.4),'#eee');if(H>1){const[lx,ly]=P(53.3,43.2,0).map(Number),[,lt]=P(53.3,43.2,H).map(Number);o+=`<line x1="${lx}" y1="${ly}" x2="${lx}" y2="${lt}" stroke="#8a948f" stroke-width="1.6" stroke-dasharray="1 1.2"/>`}items.push({d:52.5+40,s:o})}
+ [[57.5,40.5],[60,40.5],[62.5,40.5]].forEach(([x,y],i)=>{const H=6*r(.5+i*.06);shs.push(shCyl(x,y,1.1,H));items.push({d:x+y,s:cyl(x,y,1.1,H)+ribs(x,y,1.1,H,5)+cone(x,y,1.1,H,.9*r(.5))})});
+ // patio eléctrico
+ if(r(.7)>0){const k=r(.7);items.push({d:66+42,s:box(65,40,6,6,.25,'#dfe3e0','#d0d6d2','#c8cec9')+box(66,41,1.6,1.6,2.2*k,'#f0f2f0','#e3e7e4','#cdd3cf')+box(68.5,41,1.6,1.6,2.2*k,'#f0f2f0','#e3e7e4','#cdd3cf')+box(66,43.8,4,1.6,1.4*k,'#f0f2f0','#e3e7e4','#cdd3cf')})}
+ // camiones estacionados en patio
+ if(r(.8)>0){items.push({d:37+30,s:vehicle(36.5,30,6,1,'#2f6f8f',2)});items.push({d:37+38,s:vehicle(36.5,37,6,1,'#c0392b',2)})}
+ // autos en la ruta
+ if(e1>.6){const cars=[[0,64.2,'#c8432b',0],[.37,64.2,'#2f6f8f',2],[.7,64.2,'#9aa5ad',0],[.15,67.6,'#e6e6e2',0],[.55,67.6,'#3d7a4f',1],[.85,67.6,'#1f2b36',0]];cars.forEach(([o,y,c,tr],i)=>{const dir=y<66?1:-1,len=tr?7:3,u=((t/(tr?26000:16000))+o)%1,x=dir>0?X0+u*(X1-X0-len):X1-len-u*(X1-X0-len);items.push({d:x+y,s:`<g opacity="${cl((e1-.6)*3)}">`+vehicle(x,y,len,dir,c,tr)+'</g>'})})}
+ h+=shs.join('');items.sort((a,b)=>a.d-b.d);h+=items.map(i=>i.s).join('');
+ // vapor
+ if(e3>.75){const[cx,cy]=P(61,29,18).map(Number);for(let i=0;i<8;i++){const k=((t/5200)+i/8)%1;h+=`<circle cx="${cx+k*45}" cy="${cy-k*95}" r="${4+k*24}" fill="url(#lg-sm)" opacity="${(1-k)*.85*cl((e3-.75)*4)}"/>`}}
+ // sombras de nubes
+ h+='<g clip-path="url(#lg-slab)">';for(let i=0;i<3;i++){const u=((t/48000)+i/3)%1,x=X0-20+u*150,y=10+i*28;const[cx,cy]=P(x,y).map(Number);h+=`<ellipse cx="${cx}" cy="${cy}" rx="150" ry="60" fill="url(#lg-cs)" opacity="${e1}"/>`}h+='</g>';
+ // aves
+ if(e1>.8){for(let i=0;i<4;i++){const u=((t/22000)+i*.06)%1;const x=-150+u*900+i*14,y=-60+i*9-u*40+Math.sin(t/400+i)*3,f=Math.sin(t/120+i)*3;h+=`<path d="M${x-5} ${y} q2.5 ${-3-f} 5 0 q2.5 ${-3-f} 5 0" fill="none" stroke="#3b4a43" stroke-width="1.1"/>`}}
+ // recorrido luminoso + camión
+ if(e4>0){const rp=route.map(q=>P(q[0],q[1],0).map(Number));let Lt=0;const seg=[];for(let i=1;i<rp.length;i++){const l=Math.hypot(rp[i][0]-rp[i-1][0],rp[i][1]-rp[i-1][1]);seg.push(l);Lt+=l}
+  const dl=Lt*ease(e4*1.6),line=rp.map(q=>q.join(',')).join(' ');h+=`<polyline points="${line}" fill="none" stroke="#5ef2d6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#lg-gw)" stroke-dasharray="${dl} ${Lt}"/>`;
+  h+=`<polyline points="${line}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="6 14" stroke-dashoffset="${-t/40}" opacity="${cl(e4*3-1)}"/>`;
+  let k=((t/6000)%1)*Lt;let i=0;while(i<seg.length-1&&k>seg[i]){k-=seg[i];i++}const tt=cl(k/seg[i]),px=rp[i][0]+(rp[i+1][0]-rp[i][0])*tt,py=rp[i][1]+(rp[i+1][1]-rp[i][1])*tt;
+  h+=`<g opacity="${cl(e4*3-1)}"><circle cx="${px}" cy="${py}" r="9" fill="#5ef2d6" opacity=".35"/><circle cx="${px}" cy="${py}" r="4" fill="#fff" stroke="#0f8f78" stroke-width="1.5"/></g>`;
+  const lab=(x,y,z,s,o)=>{const[cx,cy]=P(x,y,z).map(Number);const w=s.length*7.6+16;return`<g opacity="${o}"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-34}" stroke="#0f8f78"/><rect class="lblbg" x="${cx-w/2}" y="${cy-56}" width="${w}" height="22" rx="11"/><text class="lglbl" x="${cx}" y="${cy-41}" text-anchor="middle">${s}</text></g>`};
+  const lo=cl(e4*2.5-.8);h+=lab(43,64,0,'Acceso',lo)+lab(47,28,7,'Planta',lo)+lab(78,5,5,'Cortina vegetal',lo)+lab(52.5,40,8.5,'Silo',lo)+lab(61,29,18,'Chimenea',lo)+lab(43,82,6.5,'Silos vecinos',lo);
+ }
+ gd.innerHTML=h;
+}
+const iso=document.getElementById('lg-iso'),ih=document.getElementById('lg-ih'),ip=document.getElementById('lg-ip'),inn=document.getElementById('lg-in'),bars=[...document.querySelectorAll('#lg-ist b')];
+let ip0=-1;
+function isoP(){const r=iso.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+// noche
+const noche=document.getElementById('lg-noche'),lote=document.getElementById('lg-lote'),ncam=document.getElementById('lg-ncam'),nimg=document.getElementById('lg-nimg'),ngr=document.getElementById('lg-ngr'),luces=document.getElementById('lg-luces'),labs=[...document.querySelectorAll('#lg-gloria .nlbls div')];
+const LL=lote.getTotalLength();lote.style.strokeDasharray=LL;
+let lh='';[[468,178],[478,170],[490,186],[500,176],[512,190],[458,190],[445,215],[438,232]].forEach(([x,y],i)=>lh+=`<circle class="lz" cx="${x}" cy="${y}" r="3" fill="#ffe7a8" filter="url(#lg-gl)" style="opacity:0"/>`);luces.innerHTML=lh;const lzs=[...luces.children];
+const ov=document.getElementById('lg-ov');let lastCard=null;
+window.lgOpen=c=>{lastCard=c;ov.hidden=false;ov.scrollTop=0;document.body.classList.add('lg-open');document.getElementById('lg-x').focus()};
+const lgClose=()=>{ov.hidden=true;document.body.classList.remove('lg-open');lastCard&&lastCard.focus()};
+document.getElementById('lg-x').onclick=lgClose;document.getElementById('lg-back').onclick=lgClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden&&!document.querySelector('dialog[open]'))lgClose()});
+document.getElementById('lg-galb').onclick=()=>{if(lastCard){window.lgSkip=true;lastCard.click()}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');let lastT=0;
+function frame(t){
+ if(ov.hidden||t-lastT<32){requestAnimationFrame(frame);return}lastT=t;if(RM.matches)t=0;
+ const ir=iso.getBoundingClientRect(),nr0=noche.getBoundingClientRect();if((ir.bottom<0||ir.top>innerHeight)&&(nr0.bottom<0||nr0.top>innerHeight)){requestAnimationFrame(frame);return}
+ const p=isoP();if(!(ir.bottom<0||ir.top>innerHeight))draw(p,t);const st=Math.min(3,Math.floor(p*4));
+ if(st!==ip0){ip0=st;ih.textContent=txt[st][0];ip.textContent=txt[st][1];inn.textContent='0'+(st+1)+' / 04'}
+ bars.forEach((b,i)=>b.style.transform=`scaleX(${cl(p*4-i)})`);
+ const r=noche.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));
+ const n=ease(q*2.2);nimg.style.filter=`brightness(${1-n*.62}) saturate(${1-n*.5}) hue-rotate(${n*-12}deg)`;ngr.style.opacity=n;
+ ncam.style.transform=`scale(${1.3+q*.45}) rotate(${q*1.5}deg)`;
+ lote.style.strokeDashoffset=LL*(1-ease(q*2.4-.6));
+ lzs.forEach((c,i)=>c.style.opacity=cl(q*3-1.2-i*.06)*(.75+.25*Math.sin(t/300+i)));
+ labs.forEach((d,i)=>d.classList.toggle('lgon',q>.5+i*.1));
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// antes/después
+const ba=document.getElementById('lg-ba');let user=false;const set=x=>ba.style.setProperty('--x',cl(x,0,100)+'%');
+const mv=e=>{const r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+ba.addEventListener('pointerdown',e=>{user=true;mv(e);ba.setPointerCapture(e.pointerId)});
+ba.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse'){user=true;mv(e)}});
+(function auto(t){if(!user)set(50+42*Math.sin(t/1800));requestAnimationFrame(auto)})(0);
+
+})();
+</script>
+<script>
+(()=>{const h=document.getElementById('top'),b=document.getElementById('mbtn');if(!b)return;const set=o=>{h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};b.onclick=()=>set(!h.classList.contains('open'));document.getElementById('mnav').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+</script>
+<script>
+(()=>{
+const ov=document.getElementById('pn-ov');let lastCard=null;
+window.pnOpen=c=>{lastCard=c;ov.hidden=false;ov.scrollTop=0;document.body.classList.add('lg-open');document.getElementById('pn-x').focus()};
+const pnClose=()=>{ov.hidden=true;document.body.classList.remove('lg-open');lastCard&&lastCard.focus()};
+document.getElementById('pn-x').onclick=pnClose;document.getElementById('pn-back').onclick=pnClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden&&!document.querySelector('dialog[open]'))pnClose()});
+document.getElementById('pn-galb').onclick=()=>{if(lastCard){window.lgSkip=true;lastCard.click()}};
+
+
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-cl(t),3);
+// proyección calcada de la lámina A.02.2 (px de la lámina, metros en planta)
+const OX=1055,OY=250,EX=[2.1181,.6619],EY=[-1.7630,.8382],KZ=1.5,S=2.2,RX=2.756,RY=1.068,DET=EX[0]*EY[1]-EY[0]*EX[1];
+const P=(x,y,z=0)=>[(OX+x*EX[0]+y*EY[0]).toFixed(1),(OY+x*EX[1]+y*EY[1]-z*KZ).toFixed(1)];
+const inv=(px,py)=>{const dx=px-OX,dy=py-OY;return[(dx*EY[1]-EY[0]*dy)/DET,(EX[0]*dy-EX[1]*dx)/DET]};
+const pts=a=>a.map(p=>P(...p).join(',')).join(' ');
+const spts=a=>a.map(p=>p.join(',')).join(' ');
+const poly=(a,f,st='none',sw=.6,ex='')=>`<polygon points="${pts(a)}" fill="${f}" stroke="${st}" stroke-width="${sw}" ${ex}/>`;
+const spoly=(a,f,ex='')=>`<polygon points="${spts(a)}" fill="${f}" ${ex}/>`;
+const SA=.55,SB=.38,SHC='rgba(28,38,32,.32)';
+const shd=(c,f)=>'#'+[1,3,5].map(k=>Math.round(Math.min(255,parseInt(c.substr(k,2),16)*f)).toString(16).padStart(2,'0')).join('');
+function hull(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}for(const q of p.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+// prisma genérico sobre un polígono en planta
+function prism(q,z0,h,top,side,st='rgba(90,100,98,.35)'){if(h<=.05)return'';const B=q.map(p=>P(p[0],p[1],z0).map(Number)),T=q.map(p=>P(p[0],p[1],z0+h).map(Number));let ar=0;for(let i=0;i<B.length;i++){const a=B[i],b=B[(i+1)%B.length];ar+=a[0]*b[1]-b[0]*a[1]}let o='';
+ for(let i=0;i<B.length;i++){const j=(i+1)%B.length,ex=B[j][0]-B[i][0],ey=B[j][1]-B[i][1];let nx=ar>0?ey:-ey,ny=ar>0?-ex:ex;const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;if(ny<=0.02)continue;o+=spoly([B[i],B[j],T[j],T[i]],shd(side,.9-.14*nx),`stroke="${st}" stroke-width=".5"`)}
+ return o+spoly(T,top,`stroke="${st}" stroke-width=".5"`)}
+function shP(q,h,z0=0){if(h<=.05)return'';const a=q.map(p=>P(p[0],p[1],z0).map(Number)).concat(q.map(p=>P(p[0]+h*SA,p[1]-h*SB,z0).map(Number)));return spoly(hull(a),SHC)}
+function cyl(x,y,r,h,top='#f4ece4',g='cg'){if(h<=.02)return'';const[cx,cy]=P(x,y,0).map(Number),[,ty]=P(x,y,h).map(Number),rx=r*RX,ry=r*RY;return`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#pn-${g})"/><rect x="${cx-rx}" y="${ty}" width="${2*rx}" height="${cy-ty}" fill="url(#pn-${g})"/><ellipse cx="${cx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="${top}" stroke="#c99c96" stroke-width=".8"/><path d="M${cx-rx} ${cy} A${rx} ${ry} 0 0 0 ${cx+rx} ${cy}" fill="none" stroke="#c99c96" stroke-width=".8"/>`}
+function ribs(x,y,r,h,n=12){if(h<=.02)return'';const[cx,cy]=P(x,y,0).map(Number),[,ty]=P(x,y,h).map(Number),rx=r*RX,ry=r*RY;let o='';for(let i=1;i<n;i++){const k=-1+2*i/n,yy=ry*Math.sqrt(1-k*k);o+=`<line x1="${cx+rx*k}" y1="${ty+yy}" x2="${cx+rx*k}" y2="${cy+yy}" stroke="rgba(150,120,115,.25)" stroke-width=".6"/>`}return o}
+function shCyl(x,y,r,h){if(h<=.02)return'';const[c1x,c1y]=P(x,y).map(Number),[c2x,c2y]=P(x+h*SA,y-h*SB).map(Number),rx=r*RX,ry=r*RY;return`<g fill="${SHC}"><ellipse cx="${c2x}" cy="${c2y}" rx="${rx}" ry="${ry}"/><polygon points="${c1x},${c1y-ry} ${c2x},${c2y-ry} ${c2x},${c2y+ry} ${c1x},${c1y+ry}"/><ellipse cx="${c1x}" cy="${c1y}" rx="${rx}" ry="${ry}"/></g>`}
+function mound(x,y,R,h,c){const[cx,cy]=P(x,y,0).map(Number),ty=cy-h*KZ,rx=R,ry=R*.42;return`<ellipse cx="${cx+3}" cy="${cy+1}" rx="${rx}" ry="${ry}" fill="rgba(28,38,32,.25)"/><path d="M${cx-rx} ${cy} Q${cx-rx*.4} ${ty} ${cx} ${ty} Q${cx+rx*.4} ${ty} ${cx+rx} ${cy} A${rx} ${ry} 0 0 1 ${cx-rx} ${cy} Z" fill="${c}"/><path d="M${cx-rx*.55} ${cy-(cy-ty)*.55} Q${cx-rx*.2} ${ty+1} ${cx+rx*.1} ${ty+1}" stroke="rgba(255,255,255,.35)" stroke-width="1" fill="none"/>`}
+const TC=[['#9ccf7f','#6fa95c','#4a8348','#2f5f36'],['#b4cf7a','#8bae55','#66893f','#45612c'],['#8fc69a','#5f9f72','#3f7d56','#295a3d']];
+function treeSh(x,y,hh,rw){const[c1x,c1y]=P(x,y).map(Number),[c2x,c2y]=P(x+hh*SA,y-hh*SB).map(Number);return`<ellipse cx="${(c1x+c2x)/2}" cy="${(c1y+c2y)/2+1}" rx="${Math.hypot(c2x-c1x,c2y-c1y)/2+rw}" ry="${rw*.55}" transform="rotate(${Math.atan2(c2y-c1y,c2x-c1x)*57.3} ${(c1x+c2x)/2} ${(c1y+c2y)/2+1})" fill="rgba(24,36,28,.32)"/>`}
+function poplar(x,y,g,t,i){if(g<=0)return'';const[cx,cy]=P(x,y,0).map(Number),h=4.8*g*S,w=.95*S*g,sw=Math.sin(t/900+i*.7)*1.3*g,c=TC[i%3];let o=treeSh(x,y,4.8*g,w)+`<path d="M${cx-1} ${cy} L${cx+sw*.3} ${cy-h*.4} L${cx+1} ${cy} Z" fill="#6a5843"/>`;
+ const L=[[.30,1,.22],[.45,.95,.22],[.6,.85,.2],[.74,.68,.17],[.86,.45,.13]];
+ L.forEach(([z,k,ry],j)=>{const yy=cy-h*z,xx=cx+sw*z;o+=`<ellipse cx="${xx+w*.12}" cy="${yy+1}" rx="${w*k}" ry="${h*ry}" fill="${c[3]}"/><ellipse cx="${xx}" cy="${yy}" rx="${w*k*.96}" ry="${h*ry*.96}" fill="${c[2]}"/><ellipse cx="${xx-w*k*.25}" cy="${yy-h*ry*.15}" rx="${w*k*.62}" ry="${h*ry*.75}" fill="${c[1]}"/><ellipse cx="${xx-w*k*.45}" cy="${yy-h*ry*.35}" rx="${w*k*.25}" ry="${h*ry*.35}" fill="${c[0]}" opacity=".9"/>`});
+ return o}
+function roundT(x,y,g,t,i,s=1){if(g<=0)return'';const[cx,cy]=P(x,y,0).map(Number),r=1.7*S*g*s,sw=Math.sin(t/1100+i)*.9*g,c=TC[(i+1)%3];let o=treeSh(x,y,3.6*g*s,r)+`<path d="M${cx-1.6} ${cy} L${cx-.6} ${cy-r*1.3} L${cx-r*.5} ${cy-r*1.7} M${cx+.6} ${cy-r*1.1} L${cx+r*.45} ${cy-r*1.6}" stroke="#6a5843" stroke-width="1.6" fill="none"/><path d="M${cx-1.6} ${cy} L${cx} ${cy-r*1.4} L${cx+1.6} ${cy} Z" fill="#6a5843"/>`;
+ const B=[[0,0,1],[-.55,.15,.7],[.55,.2,.72],[-.3,-.45,.68],[.35,-.4,.62],[0,.35,.7]];const cy0=cy-r*1.65;
+ B.forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r+r*.08}" cy="${cy0+dy*r+1.2}" r="${r*k}" fill="${c[3]}"/>`);
+ B.forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r}" cy="${cy0+dy*r}" r="${r*k*.95}" fill="${c[2]}"/>`);
+ B.forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r-r*k*.22}" cy="${cy0+dy*r-r*k*.22}" r="${r*k*.6}" fill="${c[1]}"/>`);
+ B.slice(0,4).forEach(([dx,dy,k])=>o+=`<circle cx="${cx+sw+dx*r-r*k*.42}" cy="${cy0+dy*r-r*k*.42}" r="${r*k*.22}" fill="${c[0]}"/>`);
+ return o}
+const I=a=>a.map(p=>inv(p[0],p[1]));
+// --- geometría calcada (px de la lámina) ---
+const LOT=[[140,685],[1055,250],[1232,287],[1102,377],[1200,399],[1255,375],[1300,381],[1470,412],[1550,362],[1675,390],[1640,430],[1638,455],[1500,550],[1375,584],[1390,640],[1462,670],[1445,725],[1330,790],[1327,852],[1280,890],[1292,945],[1195,1012]];
+const defs=`<defs><linearGradient id="pn-cg" x1="0" x2="1"><stop offset="0" stop-color="#e4e8e5"/><stop offset=".55" stop-color="#fbfcfb"/><stop offset="1" stop-color="#cdd3cf"/></linearGradient><linearGradient id="pn-mg" x1="0" x2="1"><stop offset="0" stop-color="#d7dbd8"/><stop offset=".55" stop-color="#eef0ee"/><stop offset="1" stop-color="#bfc5c1"/></linearGradient><linearGradient id="pn-tg" x1="0" x2="1"><stop offset="0" stop-color="#8cc47c"/><stop offset="1" stop-color="#4f8f55"/></linearGradient><radialGradient id="pn-rg" cx=".35" cy=".35"><stop offset="0" stop-color="#9fcf86"/><stop offset="1" stop-color="#5a9a5a"/></radialGradient><radialGradient id="pn-rg1" cx=".35" cy=".35"><stop offset="0" stop-color="#b6cf7c"/><stop offset="1" stop-color="#6f8f45"/></radialGradient><radialGradient id="pn-rg2" cx=".35" cy=".35"><stop offset="0" stop-color="#87c08f"/><stop offset="1" stop-color="#3f7c56"/></radialGradient><linearGradient id="pn-tg1" x1="0" x2="1"><stop offset="0" stop-color="#9ccc7a"/><stop offset="1" stop-color="#5b8f45"/></linearGradient><linearGradient id="pn-tg2" x1="0" x2="1"><stop offset="0" stop-color="#7cb98a"/><stop offset="1" stop-color="#3e7a52"/></linearGradient><filter id="pn-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .18  0 0 0 0 .24  0 0 0 0 .14  1.8 0 0 0 -.75"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="pn-patch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .7  0 0 0 0 .4  2.2 0 0 0 -1"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="pn-soil" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .1  2 0 0 0 -.8"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="pn-bl"><feGaussianBlur stdDeviation="18"/></filter><filter id="pn-gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="pn-sm"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="pn-slab"><polygon points="${LOT.map(q=>q.join(',')).join(' ')}"/></clipPath><linearGradient id="pn-roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dcdd"/><stop offset="1" stop-color="#b9bec1"/></linearGradient><linearGradient id="pn-pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5f8c"/><stop offset=".5" stop-color="#22395c"/><stop offset="1" stop-color="#2f4d78"/></linearGradient><radialGradient id="pn-cs"><stop offset="0" stop-color="#1c3328" stop-opacity=".16"/><stop offset="1" stop-color="#1c3328" stop-opacity="0"/></radialGradient></defs>`;
+const PAT=[[292,676],[470,582],[840,628],[1300,692],[1392,718],[1345,752],[1290,782],[1262,812],[1266,850],[1228,898],[1228,948],[1192,972]];
+const YARD=[[1000,684],[1110,708],[1192,748],[1085,802],[985,868],[890,858]];
+const RING=[[200,684],[445,571],[840,612],[1300,676],[1365,660]];
+const FRONT=[[200,684],[800,887],[1195,985]];
+const MAIN=[[1665,391],[1620,420],[1615,450],[1550,485],[1450,530],[1350,570],[1330,600],[1335,625],[1365,660],[1400,690],[1395,715],[1345,755],[1290,785],[1265,810],[1270,850],[1250,880],[1230,905],[1235,950],[1195,985]];
+const LOOP=[[1480,450],[1500,415],[1530,387],[1665,391]];
+const PVR=[[1480,450],[1585,460],[1615,450]];
+const PVT=[[1062,382],[1480,450]],PVL=[[1062,382],[1040,384],[830,606],[840,612]],PVM=[[935,495],[1390,550]],PVD=[[1530,387],[1450,480],[1390,550],[1325,598]];
+// galpones (techo en px de lámina, altura m)
+const roofQ=(a,h)=>a.map(p=>inv(p[0],p[1]+h*KZ));
+const SHA=roofQ([[760,727],[905,652],[965,680],[832,750]],10),SHB=roofQ([[760,815],[987,682],[1092,715],[867,850]],10),SHC2=roofQ([[935,822],[995,794],[1055,813],[1005,850]],8),BLD=roofQ([[1117,715],[1162,686],[1237,710],[1190,740]],16),PL=roofQ([[1280,670],[1377,685],[1372,700],[1278,688]],5);
+const T1=inv(1097,762+11*KZ),T2=inv(1048,790+10*KZ);
+const cen=q=>q.reduce((s,p)=>[s[0]+p[0]/q.length,s[1]+p[1]/q.length],[0,0]);
+const dep=q=>{const c=cen(q);return c[0]+c[1]};
+// filas fotovoltaicas (px de lámina)
+const RL=[[1525,395],[1330,592]];
+function xAt(L,y){const[a,b]=L;return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])}
+const ROWS=[];const D=[.9895,.1432];
+for(let i=0;i<8;i++){const s=[1050-9.6*i,395+10.6*i];let e=xAt(RL,s[1]+(xAt(RL,s[1])-s[0])*D[1]/D[0])-8;if(i>=6)e=1285;const len=(e-s[0])/D[0];ROWS.push([s,len,i*.04])}
+for(let i=0;i<10;i++){let s=[930-9.6*i,510+10.6*i];if(i==0)s=[1160,527-10.6+10.6*0];if(i==1)s=[1080,527];if(i==0)s=[1160,517];let e=xAt([[1392,545],[1300,662]],s[1]+40)-10;const len=Math.max(40,(e-s[0])/D[0]);ROWS.push([s,len,.35+i*.04])}
+// árboles
+function along(L,step){const o=[];for(let i=0;i<L.length-1;i++){const[a,b]=[L[i],L[i+1]],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/step));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}return o}
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(11);
+const TB=[],TF=[];
+along([[178,682],[442,556]],20).forEach(p=>TB.push(p));along([[455,557],[830,596]],22).forEach(p=>TB.push(p));
+[[700,430],[860,330],[610,500],[990,300],[520,560],[1590,425],[1180,330]].forEach(p=>TB.push(p));
+along([[192,703],[800,905],[1185,1000]],22).forEach(p=>TF.push(p));along([[1388,600],[1415,665],[1418,712],[1360,768],[1305,800],[1302,852],[1262,898],[1262,948],[1215,995]],21).forEach(p=>TF.push(p));
+const tb=TB.map(p=>{const[x,y]=inv(...p);return{x,y,s:1.3+rnd()*.5}}).sort((a,b)=>a.x+a.y-b.x-b.y),tf=TF.map(p=>{const[x,y]=inv(...p);return{x,y,s:1.3+rnd()*.5}}).sort((a,b)=>a.x+a.y-b.x-b.y);
+function pip(p,P0){let c=false;for(let i=0,j=P0.length-1;i<P0.length;j=i++){const a=P0[i],b=P0[j];if((a[1]>p[1])!=(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+const PVA=[[1040,384],[1480,450],[1390,550],[1300,676],[840,612]];
+const tufts=[];for(let i=0;i<900&&tufts.length<230;i++){const p=[140+rnd()*1540,250+rnd()*760];if(!pip(p,LOT)||pip(p,PAT)||pip(p,PVA))continue;const k=rnd();tufts.push([p[0],p[1],k,k<.06?'#f2d34f':k<.1?'#fff':['#5f8f45','#77a85a','#4e7d3c'][i%3]])}
+const txt=[['Emplazamiento','PMGD Panimávida, Colbún. Terreno de 519 × 491 m con anillo vial perimetral, borde arbolado y camino de acceso.'],['Recepción y clasificación','Patio de maniobras de 60.279 m² y galpones de pre clasificación y celdas de acopio por tipo de material.'],['Central','Central de 28.029 m²: gas de pirólisis, estanques conectados por cañerías, edificio de 1.000 m² y paneles solares al lado de la planta.'],['Paneles solares y punto limpio','Paneles solares al lado de la planta y punto limpio de 1.797 m² con cinco contenedores.']];
+const FLOW=[[1665,391],[1615,450],[1450,530],[1350,570],[1335,625],[1300,676],[1180,700],[1000,700],[930,760],[1040,820],[1070,800],[1097,775],[1150,735]];
+const P1=I(MAIN.slice().reverse()),P2=I([[445,571],[840,612],[1300,676]]),P3=I(FRONT);
+function at(path,u){const seg=[];let L=0;for(let i=0;i<path.length-1;i++){const d=Math.hypot(path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]);seg.push(d);L+=d}let s=u*L;for(let i=0;i<seg.length;i++){if(s<=seg[i]||i==seg.length-1){const k=s/seg[i],a=path[i],b=path[i+1],d=[(b[0]-a[0])/seg[i],(b[1]-a[1])/seg[i]];return[[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],d]}s-=seg[i]}}
+function truck(c,d,col,kind){const n=[-d[1],d[0]],L=13,W=3.2,cab=3.6;const Q=(a,b,w0,w1)=>[[c[0]+d[0]*a+n[0]*w0,c[1]+d[1]*a+n[1]*w0],[c[0]+d[0]*b+n[0]*w0,c[1]+d[1]*b+n[1]*w0],[c[0]+d[0]*b+n[0]*w1,c[1]+d[1]*b+n[1]*w1],[c[0]+d[0]*a+n[0]*w1,c[1]+d[1]*a+n[1]*w1]];
+ const body=Q(-L/2,L/2-cab-.4,-W/2,W/2),cb=Q(L/2-cab,L/2,-W/2,W/2);let o=shP(Q(-L/2,L/2,-W/2,W/2),3.6);
+ o+=prism(body,.8,kind==2?2.6:3.2,kind==2?'#a07c52':'#f4f4f2',kind==2?'#7c7f80':'#e2e5e3')+prism(cb,.6,3,col,col)+prism(Q(L/2-cab+.3,L/2-.3,-W/2+.3,W/2-.3),3.6,.01,'#5c7384','#5c7384');return o}
+function carP(c,d,col){const n=[-d[1],d[0]];const Q=(a,b,w)=>[[c[0]+d[0]*a+n[0]*w,c[1]+d[1]*a+n[1]*w],[c[0]+d[0]*b+n[0]*w,c[1]+d[1]*b+n[1]*w],[c[0]+d[0]*b-n[0]*w,c[1]+d[1]*b-n[1]*w],[c[0]+d[0]*a-n[0]*w,c[1]+d[1]*a-n[1]*w]];return shP(Q(-2.2,2.2,.9),1.4)+prism(Q(-2.2,2.2,.9),.3,.8,col,col)+prism(Q(-1.1,1,.75),1.1,.6,'#3b4a56','#3b4a56')}
+const road=(L,w,c='#cbcbc6',e='#b4b4ae')=>`<polyline points="${spts(L)}" fill="none" stroke="${e}" stroke-width="${w+2}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${spts(L)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+let gb,gd,gf,bkey='',fkey='';
+function trees(arr,g,s0){let o='';arr.forEach((r,i)=>o+=roundT(r.x,r.y,ease(g*1.5-.3-(i%6)*.05),0,i+s0,r.s));return o}
+function soil(T){let ar=0;for(let i=0;i<LOT.length;i++){const a=LOT[i],b=LOT[(i+1)%LOT.length];ar+=a[0]*b[1]-b[0]*a[1]}let o='';const Ls=[[0,'#6f8d4f',.18],[.18,'#6d5641',.5],[.5,'#4f3e2f',1]];
+ for(let i=0;i<LOT.length;i++){const a=LOT[i],b=LOT[(i+1)%LOT.length],ex=b[0]-a[0],ey=b[1]-a[1],ny=ar>0?-ex:ex;if(ny<=0)continue;const f=ex<0?.88:1;Ls.forEach(([u,c,v])=>o+=spoly([[a[0],a[1]+T*u],[b[0],b[1]+T*u],[b[0],b[1]+T*v],[a[0],a[1]+T*v]],shd(c,f)));o+=spoly([[a[0],a[1]],[b[0],b[1]],[b[0],b[1]+T],[a[0],a[1]+T]],'#000','filter="url(#pn-soil)" opacity=".7"')}return o}
+function draw(p,t){
+ if(!gb){svg.innerHTML=defs+'<g id="pn-gb"></g><g id="pn-gd"></g><g id="pn-gf"></g>';gb=svg.querySelector('#pn-gb');gd=svg.querySelector('#pn-gd');gf=svg.querySelector('#pn-gf')}
+ const e1=ease(p*4),e2=cl(p*4-1),e3=cl(p*4-2),e4=cl(p*4-3),g1=ease(p*4*1.3-.3),pv=cl(e3*1.6-.5+e4);
+ let h='';const k2=ease(e2*2),k3=ease(e3*2),key=[e1,g1,k2,k3,pv].map(v=>(+v).toFixed(3)).join();
+ if(key!==bkey){bkey=key;
+  h+=`<g opacity="${cl(e1*1.5)}" transform="translate(0,${(1-e1)*50})">`;
+  h+=soil(30*e1)+spoly(LOT,'#a9c48a','stroke="#93ad75" stroke-width="1"');
+  // franjas de corte y campo
+  h+=`<g clip-path="url(#pn-slab)">`;for(let i=-30;i<40;i++){const a=[140+i*30,685-i*14],b=[a[0]+900,a[1]+280];h+=`<polyline points="${spts([a,b])}" stroke="rgba(255,255,255,.07)" stroke-width="9"/>`}h+='</g>';
+  h+=`<polygon points="${spts(LOT)}" fill="#000" filter="url(#pn-patch)" opacity=".4"/><polygon points="${spts(LOT)}" fill="#000" filter="url(#pn-grain)" opacity=".35"/>`;
+  // patio (etapa 2) y patio claro (etapa 3)
+  if(k2>0){h+=`<g opacity="${k2}">`+spoly(PAT,'#9da2a4','stroke="#878c8e" stroke-width="1"')+`<polygon points="${spts(PAT)}" fill="#000" filter="url(#pn-grain)" opacity=".4"/>`;
+   {const u=[.889,-.46],v=[.954,.298],o=[748,822];h+=`<defs><clipPath id="pn-patc"><polygon points="${spts(PAT)}"/></clipPath></defs><g clip-path="url(#pn-patc)">`;
+    [70,150,230,310,390].forEach(d=>{const b=[o[0]-v[0]*d,o[1]-v[1]*d];h+=`<polyline points="${spts([[b[0]-u[0]*120,b[1]-u[1]*120],[b[0]+u[0]*330,b[1]+u[1]*330]])}" stroke="rgba(255,255,255,.5)" stroke-width="1" stroke-dasharray="8 7"/>`});
+    for(let k=-60;k<300;k+=13){const b=[o[0]-v[0]*430+u[0]*k,o[1]-v[1]*430+u[1]*k];h+=`<polyline points="${spts([b,[b[0]-v[0]*14,b[1]-v[1]*14]])}" stroke="rgba(255,255,255,.55)" stroke-width=".9"/>`}
+    h+='</g>';for(let k=0;k<=240;k+=48){const c=[o[0]-v[0]*58+u[0]*k,o[1]-v[1]*58+u[1]*k];h+=`<path transform="translate(${c[0]} ${c[1]}) rotate(17.3) scale(1 .62)" d="M9 -7 L0 -7 A7 7 0 0 0 0 7 L9 7" stroke="#f4f4f2" stroke-width="2" fill="none"/>`}}
+
+
+   h+='</g>'}
+  if(k3>0)h+=`<g opacity="${k3}">`+spoly(YARD,'#ddd6c8')+`<polygon points="${spts(YARD)}" fill="#000" filter="url(#pn-grain)" opacity=".25"/></g>`;
+  // caminos
+  h+=road(RING,9)+road(FRONT,9)+road(MAIN,10)+road(LOOP,8)+road(PVR,8)+road(PVT,7)+road(PVL,7)+road(PVM,6)+road(PVD,7);
+  h+=`<polyline points="${spts(MAIN)}" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="6 7"/>`;
+  // filas PV (etapa 4)
+  if(pv>0)ROWS.forEach(([s,len,d0])=>{const q=ease(pv*2-d0);if(q<=0)return;const L=len*q,e=[s[0]+D[0]*L,s[1]+D[1]*L],w=[-6.6,7.2],up=4;
+   h+=spoly([[s[0]+2,s[1]+1],[e[0]+2,e[1]+1],[e[0]+w[0]+5,e[1]+w[1]+2],[s[0]+w[0]+5,s[1]+w[1]+2]],'rgba(25,40,30,.35)')+spoly([s,e,[e[0]+w[0],e[1]+w[1]-up],[s[0]+w[0],s[1]+w[1]-up]],'url(#pn-pv)','stroke="#6d8fbd" stroke-width=".4"');
+   for(let k=14;k<L;k+=14){const a=[s[0]+D[0]*k,s[1]+D[1]*k];h+=`<polyline points="${spts([a,[a[0]+w[0],a[1]+w[1]-up]])}" stroke="rgba(160,190,225,.6)" stroke-width=".4"/>`}});
+  if(g1>.3){h+=`<g opacity="${cl((g1-.3)*2)}">`;tufts.forEach(([cx,cy,k,c])=>{if(k<.1){h+=`<circle cx="${cx}" cy="${cy-1}" r="1" fill="${c}"/>`;return}const q=2+k*2.5;h+=`<path d="M${cx-1.6} ${cy} q.4 ${-q} -1.2 ${-q-1.2} M${cx} ${cy} q0 ${-q-1} .4 ${-q-2} M${cx+1.6} ${cy} q-.3 ${-q} 1.3 ${-q-.8}" stroke="${c}" stroke-width=".8" fill="none" stroke-linecap="round"/>`});h+='</g>'}
+  h+=trees(tb,g1,0)+'</g>';
+  gb.innerHTML=`<polygon points="${spts(LOT.map(q=>[q[0]+30,q[1]+60]))}" fill="rgba(30,40,35,${.3*e1})" filter="url(#pn-bl)"/>`+h;
+ }
+ const fk=g1.toFixed(3)+e1.toFixed(3);if(fk!==fkey){fkey=fk;gf.innerHTML=`<g opacity="${cl(e1*1.5)}" transform="translate(0,${(1-e1)*50})">`+trees(tf,g1,7)+'</g>'}
+ h='';const items=[],shs=[];
+ // galpones
+ if(e2>0){const w=ease(e2*1.6);[[SHA,10,0],[SHB,10,.15]].forEach(([q,H,d0])=>{const hh=H*ease(e2*1.8-d0);shs.push(shP(q,hh));let o=prism(q,0,hh,'url(#pn-roof)','#e8ebec');
+   if(hh>3){const c=q.map(p=>P(p[0],p[1],hh).map(Number));for(let k=1;k<16;k++){const u=k/16,a=[c[0][0]+(c[1][0]-c[0][0])*u,c[0][1]+(c[1][1]-c[0][1])*u],b=[c[3][0]+(c[2][0]-c[3][0])*u,c[3][1]+(c[2][1]-c[3][1])*u];o+=`<polyline points="${spts([a,b])}" stroke="rgba(255,255,255,${k%4?0.18:0.45})" stroke-width="${k%4?.5:1.2}"/>`}
+    const b0=q[3],b1=q[2];for(let k=0;k<5;k++){const u0=.12+k*.17,u1=u0+.08,A=[b0[0]+(b1[0]-b0[0])*u0,b0[1]+(b1[1]-b0[1])*u0],Bq=[b0[0]+(b1[0]-b0[0])*u1,b0[1]+(b1[1]-b0[1])*u1];o+=poly([[A[0],A[1],0],[Bq[0],Bq[1],0],[Bq[0],Bq[1],hh*.7],[A[0],A[1],hh*.7]],'#59636a')}}
+   items.push({d:dep(q),s:o})});
+  if(e2>.5){const u=(Math.sin(t/2600)+1)/2,c=inv(520+u*140,690+u*50),d=[.95,.31];items.push({d:c[0]+c[1],s:prism([[c[0],c[1]],[c[0]+5,c[1]],[c[0]+5,c[1]+3],[c[0],c[1]+3]],0,2,'#f4c542','#e0b034')+prism([[c[0]+1,c[1]+.4],[c[0]+3.4,c[1]+.4],[c[0]+3.4,c[1]+2.6],[c[0]+1,c[1]+2.6]],2,2,'#3b4a56','#2d3a44')});
+   [[inv(600,700),'#2f6f8f',2],[inv(420,660),'#c8432b',1]].forEach(([c,col,k])=>items.push({d:c[0]+c[1],s:truck(c,[.98,.2],col,k)}))}
+ }
+ // central
+ const r=k=>ease(e3*2.2-k);
+ if(e3>0){const h3=8*r(0);shs.push(shP(SHC2,h3));items.push({d:dep(SHC2),s:prism(SHC2,0,h3,'url(#pn-roof)','#e8ebec')+(h3>3?prism(cen(SHC2).map((v,i)=>v).length?[[cen(SHC2)[0]+6,cen(SHC2)[1]-2],[cen(SHC2)[0]+8,cen(SHC2)[1]-2],[cen(SHC2)[0]+8,cen(SHC2)[1]],[cen(SHC2)[0]+6,cen(SHC2)[1]]]:[],h3,14*r(.2),'#9aa3a0','#8b9491'):'')});
+  const hb=16*r(.15);shs.push(shP(BLD,hb));let ob=prism(BLD,0,hb,'#b9bec1','#efe6d6');if(hb>4){const b0=BLD[3],b1=BLD[0];for(let k=0;k<6;k++){const u0=.08+k*.15,u1=u0+.09,A=[b0[0]+(b1[0]-b0[0])*u0,b0[1]+(b1[1]-b0[1])*u0],B2=[b0[0]+(b1[0]-b0[0])*u1,b0[1]+(b1[1]-b0[1])*u1];ob+=poly([[A[0],A[1],hb*.55],[B2[0],B2[1],hb*.55],[B2[0],B2[1],hb*.8],[A[0],A[1],hb*.8]],'#8fa3ae')}}items.push({d:dep(BLD),s:ob});
+  [[T1,10,11,.3],[T2,9.5,10,.38]].forEach(([c,R,H,k0])=>{const hh=H*r(k0);shs.push(shCyl(c[0],c[1],R,hh));items.push({d:c[0]+c[1],s:cyl(c[0],c[1],R,hh)+ribs(c[0],c[1],R,hh)})});
+  const pr=r(.6);if(pr>0){const pp=(a,z)=>a.map(q=>{const v=inv(q[0],q[1]+z*KZ);return[v[0],v[1],z]});[[[1015,755],[1052,768],[1062,795]],[[1085,722],[1132,733],[1118,752]],[[990,775],[1030,790]]].forEach(L=>{const a=pp(L,4);items.push({d:dep(a)+1,s:`<polyline points="${pts(a)}" fill="none" stroke="#7d8f9a" stroke-width="${3.6*pr}" stroke-linejoin="round" opacity="${pr}"/><polyline points="${pts(a)}" fill="none" stroke="#cfe0ea" stroke-width="${2*pr}" stroke-linejoin="round" opacity="${pr}"/>`})})}
+  const ka=r(.65);if(ka>0)[[1150,885],[1170,870],[1190,858],[1172,895]].forEach((q,i)=>{const c=inv(...q);items.push({d:c[0]+c[1],s:mound(c[0],c[1],16*ka,6*ka,['#a8a39a','#b5afa4','#9c978e'][i%3])})});
+ }
+ // punto limpio
+ if(e4>0){const q=ease(e4*1.8-.2),hp=5*q;shs.push(shP(PL,hp));let o=prism(PL,0,hp,'#dfe3e5','#f1f3f2');if(hp>2){const b0=PL[3],b1=PL[2];for(let k=0;k<5;k++){const u0=.04+k*.19,u1=u0+.15,A=[b0[0]+(b1[0]-b0[0])*u0,b0[1]+(b1[1]-b0[1])*u0],B2=[b0[0]+(b1[0]-b0[0])*u1,b0[1]+(b1[1]-b0[1])*u1];o+=poly([[A[0],A[1],0],[B2[0],B2[1],0],[B2[0],B2[1],hp*.75],[A[0],A[1],hp*.75]],'#3d7cc9')}}items.push({d:dep(PL),s:o});
+  ROWS.forEach(([s,len],i)=>{const u=((t/6000)+i*.13)%1,a=[s[0]+D[0]*len*u,s[1]+D[1]*len*u];h+=''});
+ }
+ // vehículos
+ if(e1>.6){[[0,'#2f6f8f',2,P1],[.5,'#e6e6e2',1,P1],[.25,'#c8432b',1,P2],[.7,'#1f2b36',2,P3]].forEach(([o,c,k,path])=>{const u=((t/30000)+o)%1,[pnt,d]=at(path,u);items.push({d:pnt[0]+pnt[1],s:truck(pnt,d,c,k)})})}
+ h+=shs.join('');items.sort((a,b)=>a.d-b.d);h+=items.map(i=>i.s).join('');
+ // brillo paneles
+ if(pv>.6)ROWS.forEach(([s,len],i)=>{const u=((t/5200)+i*.11)%1,a=[s[0]+D[0]*len*u,s[1]+D[1]*len*u],b=[a[0]+D[0]*18,a[1]+D[1]*18];h+=spoly([a,b,[b[0]-4.6,b[1]+1.8],[a[0]-4.6,a[1]+1.8]],'#fff',`opacity="${.3*cl((pv-.6)*3)}"`)});
+ // flujo
+ if(e2>.6){const k=cl((e2-.6)*1.2+e3*.6+e4*.2);let Lt=0;for(let i=1;i<FLOW.length;i++)Lt+=Math.hypot(FLOW[i][0]-FLOW[i-1][0],FLOW[i][1]-FLOW[i-1][1]);const line=spts(FLOW);
+  h+=`<polyline points="${line}" fill="none" stroke="#5ef2d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#pn-gw)" stroke-dasharray="${Lt*k} ${Lt}"/><polyline points="${line}" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="5 12" stroke-dashoffset="${-t/35}" opacity="${k}"/>`}
+ // nubes
+ h+='<g clip-path="url(#pn-slab)">';for(let i=0;i<2;i++){const u=((t/40000)+i/2)%1;h+=`<ellipse cx="${200+u*1500}" cy="${450+i*250+u*80}" rx="230" ry="90" fill="url(#pn-cs)" opacity="${e1}"/>`}h+='</g>';
+
+ // etiquetas (px de lámina)
+ const lab=(x,y,s,L,o)=>{if(o<=0)return'';const w=s.length*7.3+14;return`<g opacity="${o}"><line x1="${x}" y1="${y}" x2="${x}" y2="${y-L}" stroke="#1A2027"/><circle cx="${x}" cy="${y}" r="2" fill="#1A2027"/><rect class="pn-lblbg" x="${x-w/2}" y="${y-L-16}" width="${w}" height="16" rx="8"/><text class="pn-lbl" style="font-size:8px" x="${x}" y="${y-L-5.5}" text-anchor="middle">${s}</text></g>`};
+ {const o1=cl(e1*3-2)*(1-cl(e2*3)),o2=cl(e2*2.5-1.2)*(1-cl(e3*3-1.5)),o3=cl(e3*2.5-1.2)*(1-cl(e4*3-2)),o4=cl(e4*2.5-.5);
+  h+=lab(1500,520,'Camino de acceso',30,o1)+lab(600,450,'Área libre',30,o1)+lab(800,900,'Anillo vial',30,o1);
+  h+=lab(520,730,'Patio de maniobras',30,o2)+lab(830,700,'Pre clasificación',40,o2)+lab(930,760,'Celdas por material',50,o2);
+  h+=lab(1180,615,'Paneles solares',40,o3)+lab(1000,820,'Gas pirólisis',34,o3)+lab(1075,772,'Estanques',40,o3)+lab(1180,712,'Edificio 1.000 m²',34,o3)+lab(1170,870,'Áridos',26,o3);
+  h+=lab(1150,470,'Paneles solares',30,o4)+lab(1330,680,'Punto limpio',30,o4)+lab(520,730,'Recepción',30,o4)+lab(1080,760,'Central',40,o4)}
+ // cámara
+ {const z=ease(cl((p*4-1.9)/.9))*(1-.95*ease(cl((p*4-2.9)/.8))),B=[60,180,1700,900],Tg=[760,560,680,360],vb=B.map((v,i)=>v+(Tg[i]-v)*z);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '))}
+ gd.innerHTML=h;
+}
+const svg=document.getElementById('pn-svg');
+const iso=document.getElementById('pn-iso'),ih=document.getElementById('pn-ih'),ip=document.getElementById('pn-ip'),bars=[...document.querySelectorAll('#pn-ist b')];
+let ip0=-1;const RM=matchMedia('(prefers-reduced-motion: reduce)');let lastT=0;
+function isoP(){const r=iso.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function frame(t){if(ov.hidden||t-lastT<32){requestAnimationFrame(frame);return}lastT=t;if(RM.matches)t=0;const p=isoP();draw(p,t);const st=Math.min(3,Math.floor(p*4));
+ if(st!==ip0){ip0=st;ih.textContent=txt[st][0];ip.textContent=txt[st][1]}
+ bars.forEach((b,i)=>b.style.transform=`scaleX(${cl(p*4-i)})`);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>
