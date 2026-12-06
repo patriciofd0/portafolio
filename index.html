@@ -20,7 +20,7 @@
 <title>Patricio Farías · Portafolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wdth,wght@100..125,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/full/vivienda-sm.avif 960w, img/full/vivienda.avif 1920w" imagesizes="(max-width:900px) 92vw, 60vw">
 <style>
@@ -338,14 +338,14 @@ header.open nav a{padding:14px 0;font-size:19px;border-bottom:1px solid var(--li
 @keyframes lgIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 .lg-x{position:fixed;top:16px;right:18px;z-index:61;width:44px;height:44px;border-radius:50%;border:0;background:rgba(12,14,15,.75);color:#fff;font-size:24px;cursor:pointer;backdrop-filter:blur(6px)}
 .lg-foot{display:flex;gap:12px;justify-content:center;padding:0 5vw 14vh;flex-wrap:wrap}
-.lg-btn{border:0;border-radius:999px;padding:12px 22px;font:700 14px Archivo,sans-serif;background:var(--ink);color:var(--bg);cursor:pointer}
-.lg-btn.lg-alt{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.3)}
+.lg-btn{border:0;border-radius:3px;min-height:46px;padding:0 20px;font:600 15.5px var(--sans);background:var(--ink);color:var(--bg);cursor:pointer}
+.lg-btn.lg-alt{background:transparent;color:var(--ink);border:1.25px solid rgba(241,238,232,.55)}
 body.lg-open{overflow:hidden}
 body.lg-light header .brand{color:#16201c}
 body.lg-light header nav a{color:#3c4742}
 #lg-gloria{--bg:#0c0e0f;--ink:#f1eee8;--soft:#a7a39b;--acc:#ff5a1f;--glow:#5ef2d6}
-#lg-gloria .cap{font-stretch:125%;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-#lg-gloria em{font-family:'Instrument Serif',serif;font-weight:400;text-transform:none;letter-spacing:0}
+#lg-gloria .cap{font-family:var(--disp);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+#lg-gloria em{font-style:normal;font-weight:300}
 #lg-gloria .intro{min-height:70vh;display:grid;place-content:center;text-align:center;padding:0 6vw;gap:18px}
 #lg-gloria .intro h1{font-size:clamp(30px,6vw,84px);line-height:.95}
 #lg-gloria .intro p{color:var(--soft);max-width:520px;margin:auto}
@@ -365,7 +365,7 @@ body.lg-light header nav a{color:#3c4742}
 #lg-gloria .steps{position:absolute;right:5vw;top:13vh;display:flex;gap:6px}
 #lg-gloria .steps i{width:34px;height:3px;background:rgba(0,0,0,.12);position:relative;overflow:hidden}
 #lg-gloria .steps i b{position:absolute;inset:0;background:#0f8f78;transform-origin:left;transform:scaleX(0)}
-#lg-gloria .lglbl{font:700 10px Archivo;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;fill:#16201c}
+#lg-gloria .lglbl{font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;fill:#16201c}
 #lg-gloria .lblbg{fill:#fff;stroke:#0f8f78;stroke-width:1}
 #lg-gloria #lg-noche{height:350vh}
 #lg-gloria #lg-noche .lgpin{background:#05070a}
@@ -384,7 +384,7 @@ body.lg-light header nav a{color:#3c4742}
 #lg-gloria .nlbls{position:absolute;bottom:7%;left:0;right:0;display:flex;justify-content:center;gap:6vw;font-size:12px}
 #lg-gloria .nlbls div{opacity:0;transform:translateY(10px);transition:.6s}
 #lg-gloria .nlbls div.lgon{opacity:1;transform:none}
-#lg-gloria .nlbls b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(22px,2.6vw,36px);color:var(--glow);text-transform:none;letter-spacing:0}
+#lg-gloria .nlbls b{display:block;font-family:var(--disp);font-weight:300;font-size:clamp(22px,2.6vw,36px);color:var(--glow);letter-spacing:.02em}
 #lg-gloria .basec{padding:12vh 5vw}
 #lg-gloria .basec h2{font-size:clamp(22px,3vw,40px);margin-bottom:18px}
 #lg-gloria .ba{position:relative;aspect-ratio:540/198;overflow:hidden;border-radius:4px;cursor:ew-resize;user-select:none;touch-action:pan-y}
@@ -407,6 +407,35 @@ img[data-l]{opacity:0}
 :is(.ph,.shot,.seq-img,.win-body,.dimg,.layer,.frame,.ba):has(img[data-l]){background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);background-size:220% 100%;animation:sk 1.3s linear infinite}
 @keyframes sk{from{background-position:130% 0}to{background-position:-30% 0}}
 @media(prefers-reduced-motion:reduce){:is(.ph,.shot,.seq-img,.win-body,.dimg,.layer,.frame,.ba){animation:none!important}}
+
+/* revisión: áreas táctiles mínimas */
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px}
+/* rayos X: ficha técnica sobre cada proyecto */
+.ptools{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.xtog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.25px solid var(--line2);border-radius:3px;background:none;color:var(--ink);font:600 14.5px var(--sans);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.xtog svg{width:15px;height:15px;flex:none}
+kbd{font:500 11.5px var(--mono);padding:1px 6px;border:1px solid currentColor;border-radius:2px;opacity:.6}
+.xtog[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.xr{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s;
+background:linear-gradient(rgba(168,50,26,.14) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(168,50,26,.14) 1px,transparent 1px) 0 0/24px 24px;outline:1.5px dashed var(--acc);outline-offset:-8px}
+.xr-h{position:absolute;top:14px;right:14px;font:600 11.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--acc);color:#fff;padding:3px 8px;border-radius:2px}
+.xr dl{margin:0;background:var(--bg);border:1.25px solid var(--ink);max-width:100%}
+.xr dl div{display:grid;grid-template-columns:92px minmax(0,1fr);border-bottom:1px solid var(--line2)}
+.xr dl div:last-child{border-bottom:0}
+.xr dt{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding:6px 8px;border-right:1px solid var(--line2)}
+.xr dd{margin:0;font-size:13.5px;line-height:1.35;padding:6px 8px}
+.xray .xr{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
+.xray .card .ph img{filter:grayscale(1) contrast(1.05);opacity:.55}
+.xray .card .ph{outline-color:var(--acc)}
+.xbar{position:fixed;left:50%;bottom:18px;z-index:30;translate:-50% 0;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 16px;background:var(--ink);color:var(--bg);border-radius:3px;font-size:14px;box-shadow:0 12px 30px -10px rgba(26,32,39,.5);max-width:calc(100vw - 32px)}
+.xbar[hidden]{display:none}
+.xbar b{color:#fff;margin-right:6px}
+.xbar span{color:#c9ccd0}
+.xbar button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid rgba(241,238,231,.4);border-radius:3px;background:none;color:var(--bg);font:600 14px var(--sans);cursor:pointer}
+@media(max-width:600px){.xr{padding:10px}.xr dl div{grid-template-columns:80px minmax(0,1fr)}.xbar span{display:none}.xbar{padding-left:16px}.xbar::before{content:"Rayos X";font-weight:600}.xtog kbd,.xbar kbd{display:none}}
+@media (hover:hover) and (pointer:fine){.xtog:hover{border-color:var(--ink)}.xtog[aria-pressed=true]:hover{background:#8f2915}.xbar button:hover{background:rgba(241,238,231,.1)}}
+/* entrada de bloques (GSAP), se mueve con translate para no chocar con los hover */
+.gs-rv{translate:0 var(--ry,0px)}
 </style>
 </head>
 <body>
@@ -514,7 +543,7 @@ img[data-l]{opacity:0}
 
 <section class="band" id="proyectos"><div class="wrap">
 <div class="head"><h2>Proyectos</h2>
-<div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div></div>
+<div class="ptools"><div class="filters" id="filters" role="group" aria-label="Filtrar proyectos"></div><button class="xtog" id="xtog" aria-pressed="false" title="Rayos X (tecla X)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 4V1h3M12 1h3v3M15 12v3h-3M4 15H1v-3M5 8h6M8 5v6"/></svg>Rayos X<kbd>X</kbd></button></div></div>
 <div class="grid all" id="grid"></div>
 </div></section>
 
@@ -542,9 +571,10 @@ img[data-l]{opacity:0}
 <a href="https://www.linkedin.com/in/josepatriciof/" target="_blank" rel="noopener"><span>LinkedIn</span>linkedin.com/in/josepatriciof<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
 </div>
 </div></section>
+<div class="xbar" id="xbar" hidden><span><b>Rayos X</b> Fichas técnicas visibles en cada proyecto</span><button id="xoff">Salir<kbd>X</kbd></button></div>
 <footer><span>José Patricio Farías Díaz · Santiago, Chile</span><span>© 2026</span></footer>
 
-<div id="lg-ov" class="lg-ov" hidden role="dialog" aria-label="Central de biomasa La Gloria"><button class="lg-x" id="lg-x" aria-label="Cerrar" style="display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+<div id="lg-ov" class="lg-ov" data-lenis-prevent hidden role="dialog" aria-label="Central de biomasa La Gloria"><button class="lg-x" id="lg-x" aria-label="Cerrar" style="display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
 <section id="lg-gloria" data-defer aria-label="Central de biomasa La Gloria">
 <div class="lg-head"><div class="tag cap">Proyecto · Energía</div><h2 class="cap">Central de biomasa <em>La Gloria</em></h2><p>Maqueta isométrica del emplazamiento, vuelo nocturno sobre el terreno y fotomontaje desde la ruta.</p></div>
 <section class="lgsticky" id="lg-iso"><div class="lgpin">
@@ -570,10 +600,10 @@ img[data-l]{opacity:0}
 
 <section class="basec"><h2 class="cap">Desde la ruta <em>antes y después</em></h2>
 <div class="ba" id="lg-ba"><picture><source type="image/avif" data-srcset="img/biomasa/antes.avif"><img data-src="img/biomasa/antes.webp" alt="Situación actual" decoding="async" data-l></picture><div class="top"><picture><source type="image/avif" data-srcset="img/biomasa/despues.avif"><img data-src="img/biomasa/despues.webp" alt="Con proyecto" decoding="async" data-l></picture></div><div class="line"></div><span class="lb l1 cap">Situación actual</span><span class="lb l2 cap">Con proyecto</span></div>
-<p class="note">La maqueta isométrica es un esquema dibujado en código a partir de tu modelo (distribución aproximada). Las imágenes son las tuyas, recortadas sin el texto de la lámina.</p>
+<p class="note">Maqueta dibujada en código a partir del modelo del proyecto. Distribución aproximada. Las imágenes son del proyecto, recortadas sin el texto de la lámina.</p>
 </section>
 <div class="lg-foot"><button id="lg-galb" class="lg-btn">Ver láminas del proyecto</button><button id="lg-back" class="lg-btn lg-alt">Volver al portafolio</button></div></div>
-<div id="pn-ov" hidden role="dialog" aria-label="Central de biomasa Panimávida"><button class="pn-x" id="pn-x" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+<div id="pn-ov" data-lenis-prevent hidden role="dialog" aria-label="Central de biomasa Panimávida"><button class="pn-x" id="pn-x" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
 <section id="pn-sec" aria-label="Central de biomasa Panimávida">
 <div class="pn-head"><h2>Central de biomasa <span>Panimávida</span></h2><p>Maqueta isométrica del recinto que se arma con el scroll: emplazamiento, recepción y clasificación, central, paneles solares y punto limpio.</p></div>
 <section id="pn-iso"><div class="pn-pin">
@@ -584,7 +614,7 @@ img[data-l]{opacity:0}
 <p class="pn-note">Maqueta dibujada en código a partir de la perspectiva axonométrica del proyecto, con datos de sus láminas. Distribución aproximada.</p>
 <div class="pn-foot"><button id="pn-galb" class="btn">Ver láminas del proyecto</button><button id="pn-back" class="btn pn-alt">Volver al portafolio</button></div>
 </section></div>
-<dialog id="dlg" aria-labelledby="dt">
+<dialog id="dlg" aria-labelledby="dt" data-lenis-prevent>
 <div class="dimg"><img id="di" alt=""><button class="nv pv" id="dp" aria-label="Imagen anterior"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><button class="nv nx" id="dn" aria-label="Imagen siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button><span class="cnt" id="dk"></span></div><div class="strip" id="ds"></div>
 <div class="dbody"><div><h3 id="dt"></h3><span class="lbl" id="dy" style="display:block;margin-top:8px"></span><p id="dd" style="color:var(--soft);margin-top:12px"></p><div class="chips" id="dc"></div><a id="dl" class="pill" style="margin-top:18px" target="_blank" rel="noopener" hidden>Visitar sitio</a></div>
 <button class="x" id="dx" aria-label="Cerrar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
@@ -740,23 +770,24 @@ bim:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.
 web:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="7" width="32" height="24" rx="2"/><path d="M4 13H36M15 36H25M20 31V36"/></svg>',
 data:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="22" height="22" rx="2"/><path d="M14 4V9M20 4V9M26 4V9M14 31V36M20 31V36M26 31V36M4 14H9M4 20H9M4 26H9M31 14H36M31 20H36M31 26H36"/></svg>'};
 const proj=[
-{k:'bim',img:'corporativo',fit:1,gal2:['img/full/corporativo.webp','img/gal/piso-tecnico-1.webp','img/gal/piso-tecnico-2.webp','img/gal/piso-tecnico-3.webp'],t:'Corporativo',y:'Interhaus · 2026 – hoy',d:'Remodelación y habilitación de oficinas modelada en Archicad. Desarrollé las estructuras de acero galvanizado (perfiles C, L, U, curvos y para iluminación LED) como objetos paramétricos GDL, en azul en la maqueta. También incluye el piso técnico: axonometría con pedestales, paneles y cargas por recinto (sala de servidores, UPS y planta libre), más detalle y corte del sistema sobre la losa. En Interhaus también gestiono materiales de obra con aplicaciones a medida y estudio propuestas de obras civiles con modelos IFC.',c:['Archicad','GDL','IFC','Acero galvanizado','Piso técnico']},
-{k:'energia',img:'totem',g:4,t:'Tótem solar',y:'Energía',d:'Diseño y modelado 3D de un tótem urbano con panel solar, con renders en contexto y planos de detalle.',c:['Modelado 3D','Render','Planos']},
-{k:'energia',img:'carro',g:4,t:'Carro solar',y:'Energía',d:'Modelado de un carro remolque con paneles solares, renders y registro de su montaje y uso en terreno.',c:['Energía solar','Modelado 3D','Terreno']},
-{k:'bim',img:'sst',g:7,t:'Sistema solar en edificio Mirador Central',y:'BIM · Energía',d:'Modelo BIM de la instalación solar en cubierta, con coordinación de instalaciones entre especialidades.',c:['BIM','Solar','Coordinación']},
-{k:'industrial',img:'industrial',gal2:['img/gal/industrial-1.webp','img/gal/industrial-2.webp','img/gal/industrial-3.webp'],vids:['427210373'],t:'Taller detailing',y:'Industrial',d:'Planta de distribución y modelo 3D de un taller de detailing automotriz, con zona de trabajo, recepción y sala de espera.',c:['Planos','Modelo 3D','Render']},
-{k:'industrial',img:'colchones',fit:1,gal2:['img/gal/industrial-4.webp','img/gal/industrial-5.webp'],t:'Fábrica de colchones',y:'Industrial',d:'Planta general y elevación de una fábrica de colchones.',c:['Planos','Elevaciones']},
-{k:'industrial',img:'panimavida',x:'panimavida',fit:1,gal2:['img/gal/industrial-6.webp','img/gal/industrial-7.webp','img/gal/industrial-8.webp'],t:'Central de biomasa Panimávida',y:'Industrial · Energía',d:'Emplazamiento sobre el terreno, planta general y modelo 3D del recinto de una central de biomasa.',c:['Emplazamiento','Planta general','Modelo 3D']},
-{k:'industrial',img:'chonchi',fit:1,gal2:['img/gal/industrial-9.webp','img/gal/industrial-10.webp'],t:'Fábrica de subprocesos Chonchi',y:'Industrial · Chiloé',d:'Plantas de arquitectura y vistas 3D de los módulos de una fábrica de subprocesos en Chonchi, Chiloé.',c:['Plantas','Vistas 3D']},
-{k:'industrial',img:'biomasa',g:3,x:'gloria',t:'Central de biomasa La Gloria',y:'Industrial · Energía',d:'Modelo de emplazamiento de la central sobre el terreno, para visualizar el proyecto en su entorno.',c:['Biomasa','Emplazamiento','Render']},
-{k:'arq',img:'vivienda',g:11,vids:['428281418','428544742'],t:'Vivienda con energía solar',y:'Habitacional',d:'Proyecto habitacional modelado en BIM, con renders exteriores, interiores amoblados y recorrido en video.',c:['Habitacional','Render','Video']},
-{k:'arq',img:'retail',g:8,vids:['426892943'],t:'Habilitación retail',y:'Retail',d:'Render de tienda y planos de habilitación comercial: plantas, elevaciones y detalles de mobiliario.',c:['Retail','Render','Planos']},
-{k:'arq',img:'mueble',g:10,t:'Mobiliario a medida',y:'Mobiliario',d:'Muebles modelados en 3D con planos de fabricación, y fotos de los muebles instalados, incluidas cocinas del edificio Mirador Central.',c:['Mobiliario','Fabricación','Instalación']},
-{k:'digital',img:'cubicador',web:'https://patriciofd0.github.io/github.io-cubicador/',url:'patriciofd0.github.io',gal2:['img/full/cubicador.webp','img/full/cubicador-2.webp'],t:'Cubicador de tabiquería steel frame',y:'Interhaus · 2026',d:'Aplicación web que desarrollé para que jefes de obra y personal sin acceso a BIM cubiquen tabiques steel frame de forma óptima: montantes, canales, traslapos y planchas de yeso-cartón con despiece real, elevación del muro, aprovechamiento de barras y lista unificada de materiales exportable a CSV y Excel. Funciona sin conexión.',c:['App web','Steel frame','Cubicación','Sin conexión']},
-{k:'digital',img:'colorstone',web:'https://www.colorstone.cl/',t:'Sitio web y catálogo 3D · Color Stone',y:'Independiente · 2024',d:'Coordiné con una empresa externa el desarrollo del sitio en WordPress, supervisé el HTML y la interfaz, y modelé en Archicad y rendericé en Lumion las muestras del catálogo.',c:['WordPress','Archicad','Lumion']},
-{k:'digital',i:'data',img:'impresion-3d',lvid:['video/impresion-3d.mp4'],t:'Prototipos y automatización',y:'Wins Design · 2016 – 2020',d:'Prototipos con impresión 3D y automatización con Arduino: sensores de temperatura y humedad, actuadores, diseño de placas e instalación de sensores.',c:['Arduino','Impresión 3D','Sensores']}];
+{k:'bim',img:'corporativo',fit:1,gal2:['img/full/corporativo.webp','img/gal/piso-tecnico-1.webp','img/gal/piso-tecnico-2.webp','img/gal/piso-tecnico-3.webp'],tx:[['Software','Archicad · GDL'],['Estructura','Acero galvanizado C, L, U y curvo'],['Piso técnico','Pedestales, paneles y cargas por recinto'],['Entrega','Maqueta, axonometría, detalle y corte']],t:'Corporativo',y:'Interhaus · 2026 – hoy',d:'Remodelación y habilitación de oficinas modelada en Archicad. Desarrollé las estructuras de acero galvanizado (perfiles C, L, U, curvos y para iluminación LED) como objetos paramétricos GDL, en azul en la maqueta. También incluye el piso técnico: axonometría con pedestales, paneles y cargas por recinto (sala de servidores, UPS y planta libre), más detalle y corte del sistema sobre la losa. En Interhaus también gestiono materiales de obra con aplicaciones a medida y estudio propuestas de obras civiles con modelos IFC.',c:['Archicad','GDL','IFC','Acero galvanizado','Piso técnico']},
+{k:'energia',img:'totem',g:4,tx:[['Energía','Panel solar'],['Entrega','Modelo 3D, renders en contexto y planos de detalle']],t:'Tótem solar',y:'Energía',d:'Diseño y modelado 3D de un tótem urbano con panel solar, con renders en contexto y planos de detalle.',c:['Modelado 3D','Render','Planos']},
+{k:'energia',img:'carro',g:4,tx:[['Base','Carro remolque'],['Energía','Paneles solares'],['Entrega','Modelo 3D, renders y registro en terreno']],t:'Carro solar',y:'Energía',d:'Modelado de un carro remolque con paneles solares, renders y registro de su montaje y uso en terreno.',c:['Energía solar','Modelado 3D','Terreno']},
+{k:'bim',img:'sst',g:7,tx:[['Método','Modelo BIM'],['Ubicación','Cubierta del edificio'],['Alcance','Coordinación de instalaciones entre especialidades']],t:'Sistema solar en edificio Mirador Central',y:'BIM · Energía',d:'Modelo BIM de la instalación solar en cubierta, con coordinación de instalaciones entre especialidades.',c:['BIM','Solar','Coordinación']},
+{k:'industrial',img:'industrial',gal2:['img/gal/industrial-1.webp','img/gal/industrial-2.webp','img/gal/industrial-3.webp'],vids:['427210373'],tx:[['Programa','Zona de trabajo, recepción y sala de espera'],['Entrega','Planta de distribución, modelo 3D y video']],t:'Taller detailing',y:'Industrial',d:'Planta de distribución y modelo 3D de un taller de detailing automotriz, con zona de trabajo, recepción y sala de espera.',c:['Planos','Modelo 3D','Render']},
+{k:'industrial',img:'colchones',fit:1,gal2:['img/gal/industrial-4.webp','img/gal/industrial-5.webp'],tx:[['Entrega','Planta general y elevación']],t:'Fábrica de colchones',y:'Industrial',d:'Planta general y elevación de una fábrica de colchones.',c:['Planos','Elevaciones']},
+{k:'industrial',img:'panimavida',x:'panimavida',fit:1,gal2:['img/gal/industrial-6.webp','img/gal/industrial-7.webp','img/gal/industrial-8.webp'],tx:[['Recinto','Recepción y clasificación, central, paneles solares y punto limpio'],['Entrega','Emplazamiento, planta general y modelo 3D']],t:'Central de biomasa Panimávida',y:'Industrial · Energía',d:'Emplazamiento sobre el terreno, planta general y modelo 3D del recinto de una central de biomasa.',c:['Emplazamiento','Planta general','Modelo 3D']},
+{k:'industrial',img:'chonchi',fit:1,gal2:['img/gal/industrial-9.webp','img/gal/industrial-10.webp'],tx:[['Ubicación','Chonchi, Chiloé'],['Entrega','Plantas de arquitectura y vistas 3D por módulo']],t:'Fábrica de subprocesos Chonchi',y:'Industrial · Chiloé',d:'Plantas de arquitectura y vistas 3D de los módulos de una fábrica de subprocesos en Chonchi, Chiloé.',c:['Plantas','Vistas 3D']},
+{k:'industrial',img:'biomasa',g:3,x:'gloria',tx:[['Entrega','Modelo de emplazamiento, maqueta isométrica y fotomontaje antes y después']],t:'Central de biomasa La Gloria',y:'Industrial · Energía',d:'Modelo de emplazamiento de la central sobre el terreno, para visualizar el proyecto en su entorno.',c:['Biomasa','Emplazamiento','Render']},
+{k:'arq',img:'vivienda',g:11,vids:['428281418','428544742'],tx:[['Método','Modelo BIM'],['Energía','Solar'],['Entrega','Renders exteriores e interiores y recorrido en video']],t:'Vivienda con energía solar',y:'Habitacional',d:'Proyecto habitacional modelado en BIM, con renders exteriores, interiores amoblados y recorrido en video.',c:['Habitacional','Render','Video']},
+{k:'arq',img:'retail',g:8,vids:['426892943'],tx:[['Entrega','Render, plantas, elevaciones y detalles de mobiliario']],t:'Habilitación retail',y:'Retail',d:'Render de tienda y planos de habilitación comercial: plantas, elevaciones y detalles de mobiliario.',c:['Retail','Render','Planos']},
+{k:'arq',img:'mueble',g:10,tx:[['Entrega','Modelos 3D y planos de fabricación'],['Obra','Instalación, incluidas cocinas del edificio Mirador Central']],t:'Mobiliario a medida',y:'Mobiliario',d:'Muebles modelados en 3D con planos de fabricación, y fotos de los muebles instalados, incluidas cocinas del edificio Mirador Central.',c:['Mobiliario','Fabricación','Instalación']},
+{k:'digital',img:'cubicador',web:'https://patriciofd0.github.io/github.io-cubicador/',url:'patriciofd0.github.io',gal2:['img/full/cubicador.webp','img/full/cubicador-2.webp'],tx:[['Tipo','Aplicación web, funciona sin conexión'],['Calcula','Montantes, canales, traslapos y planchas de yeso-cartón'],['Salida','CSV y Excel']],t:'Cubicador de tabiquería steel frame',y:'Interhaus · 2026',d:'Aplicación web que desarrollé para que jefes de obra y personal sin acceso a BIM cubiquen tabiques steel frame de forma óptima: montantes, canales, traslapos y planchas de yeso-cartón con despiece real, elevación del muro, aprovechamiento de barras y lista unificada de materiales exportable a CSV y Excel. Funciona sin conexión.',c:['App web','Steel frame','Cubicación','Sin conexión']},
+{k:'digital',img:'colorstone',web:'https://www.colorstone.cl/',tx:[['Sitio','WordPress'],['Catálogo','Archicad + Lumion'],['Rol','Coordinación y supervisión de HTML e interfaz']],t:'Sitio web y catálogo 3D · Color Stone',y:'Independiente · 2024',d:'Coordiné con una empresa externa el desarrollo del sitio en WordPress, supervisé el HTML y la interfaz, y modelé en Archicad y rendericé en Lumion las muestras del catálogo.',c:['WordPress','Archicad','Lumion']},
+{k:'digital',i:'data',img:'impresion-3d',lvid:['video/impresion-3d.mp4'],tx:[['Hardware','Arduino, sensores de temperatura y humedad, actuadores'],['Fabricación','Impresión 3D y diseño de placas']],t:'Prototipos y automatización',y:'Wins Design · 2016 – 2020',d:'Prototipos con impresión 3D y automatización con Arduino: sensores de temperatura y humedad, actuadores, diseño de placas e instalación de sensores.',c:['Arduino','Impresión 3D','Sensores']}];
+const xr=p=>p.tx?`<div class="xr" aria-hidden="true"><span class="xr-h">Ficha técnica</span><dl>${p.tx.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`:'';
 const short=d=>{const s=d.split('. ')[0];return s.length>115?s.slice(0,112).replace(/\s\S*$/,'')+'…':s+(s.endsWith('.')?'':'.')};
-$('grid').innerHTML=proj.map((p,n)=>`<button class="card" data-k="${p.k}" data-n="${n}"><div class="ph">${(p.vids||p.lvid)?`<span class="vbadge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>Video</span>`:''}${p.img?(p.web?`<div class="bw"><i></i><i></i><i></i><span>${p.url||'colorstone.cl'}</span></div>`:'')+pic('img/full/'+p.img,`alt="" loading="lazy" decoding="async"${p.fit?' class="fit"':''}`,'(max-width:600px) 92vw, (max-width:1100px) 46vw, 40vw'):ic[p.i]}</div><div class="meta"><h3>${p.t}</h3><span class="lbl">${p.y}${p.g?` · ${p.g} imágenes`:''}${(p.vids||p.lvid)?` · ${(p.vids||p.lvid).length} video${(p.vids||p.lvid).length>1?'s':''}`:''}</span><p>${short(p.d)}</p></div></button>`).join('');
+$('grid').innerHTML=proj.map((p,n)=>`<button class="card" data-k="${p.k}" data-n="${n}"><div class="ph">${(p.vids||p.lvid)?`<span class="vbadge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>Video</span>`:''}${p.img?(p.web?`<div class="bw"><i></i><i></i><i></i><span>${p.url||'colorstone.cl'}</span></div>`:'')+xr(p)+pic('img/full/'+p.img,`alt="" loading="lazy" decoding="async"${p.fit?' class="fit"':''}`,'(max-width:600px) 92vw, (max-width:1100px) 46vw, 40vw'):ic[p.i]}</div><div class="meta"><h3>${p.t}</h3><span class="lbl">${p.y}${p.g?` · ${p.g} imágenes`:''}${(p.vids||p.lvid)?` · ${(p.vids||p.lvid).length} video${(p.vids||p.lvid).length>1?'s':''}`:''}</span><p>${short(p.d)}</p></div></button>`).join('');
 const cats=[['todos','Todos'],['energia','Energía'],['bim','BIM'],['industrial','Industrial'],['arq','Arquitectura y mobiliario'],['digital','Digital']];
 const fb=$('filters');fb.innerHTML=cats.map(c=>`<button data-k="${c[0]}" aria-pressed="${c[0]=='todos'}">${c[1]}</button>`).join('');
 fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));$('grid').classList.toggle('all',b.dataset.k=='todos');
@@ -1182,6 +1213,32 @@ function frame(t){if(ov.hidden||t-lastT<32){requestAnimationFrame(frame);return}
 requestAnimationFrame(frame);
 
 })();
+</script>
+<script src="js/lenis.min.js" defer></script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script>
+// rayos X: tecla X o botón en Proyectos
+(()=>{const t=document.getElementById('xtog'),bar=document.getElementById('xbar'),root=document.documentElement;
+const set=on=>{root.classList.toggle('xray',on);t.setAttribute('aria-pressed',on);bar.hidden=!on};
+t.addEventListener('click',()=>{const on=!root.classList.contains('xray');set(on);if(on&&window.innerWidth<=600)document.getElementById('grid').scrollIntoView({block:'start'})});
+document.getElementById('xoff').addEventListener('click',()=>set(false));
+addEventListener('keydown',e=>{if(e.key!=='x'&&e.key!=='X'||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(document.body.classList.contains('lg-open')||document.getElementById('dlg').open)return;set(!root.classList.contains('xray'))});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('xray')&&!document.getElementById('dlg').open&&!document.body.classList.contains('lg-open'))set(false)});})();
+// scroll suave (Lenis) y entradas sobrias (GSAP). Si el usuario pide menos movimiento, no se activa nada.
+addEventListener('DOMContentLoaded',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const G=window.gsap,ST=window.ScrollTrigger;let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.12,anchors:true});
+ if(G){G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);if(ST)lenis.on('scroll',ST.update)}else{const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+ const dlg=document.getElementById('dlg'),sync=()=>{(document.body.classList.contains('lg-open')||dlg.open)?lenis.stop():lenis.start()};
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(sync).observe(dlg,{attributes:true,attributeFilter:['open']});}
+if(!G||!ST)return;G.registerPlugin(ST);
+const sel='.band h2,.band .lead,.card,.nota,.rev tbody tr,.edu li,.tools span,.links a';
+const els=[...document.querySelectorAll(sel)].filter(e=>!e.closest('.hero'));
+els.forEach(e=>e.classList.add('gs-rv'));G.set(els,{opacity:0,'--ry':'18px'});
+ST.batch(els,{start:'top 90%',once:true,onEnter:b=>G.to(b,{opacity:1,'--ry':'0px',duration:.6,ease:'power3.out',stagger:.07,overwrite:true})});
+document.getElementById('filters').addEventListener('click',e=>{if(!e.target.closest('button'))return;requestAnimationFrame(()=>{const shown=[...document.querySelectorAll('#grid .card:not([hidden])')];G.fromTo(shown,{opacity:0,'--ry':'12px'},{opacity:1,'--ry':'0px',duration:.45,ease:'power3.out',stagger:.04,overwrite:true});ST.refresh()})});
+addEventListener('load',()=>ST.refresh());});
 </script>
 </body>
 </html>
