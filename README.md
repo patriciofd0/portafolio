@@ -1,6 +1,6 @@
 # Portafolio · José Patricio Farías Díaz
 
-Sitio estático (un solo `index.html`, sin dependencias ni build).
+Sitio estático (un solo `index.html`, sin build). Librerías incluidas en `js/`: Lenis (scroll suave) y GSAP + ScrollTrigger (animaciones de entrada). Estilo en `DESIGN.md`.
 
 ## Publicar
 1. Subir esta carpeta tal cual a un repositorio de GitHub.
@@ -10,3 +10,4 @@ Sitio estático (un solo `index.html`, sin dependencias ni build).
 ## Contenido
 - `img/`: imágenes en .avif con respaldo .webp; las grandes tienen versión `-sm` (960 px).
 - `video/`: video de impresión 3D.
+- `js/`: Lenis y GSAP, servidos desde el mismo sitio.
