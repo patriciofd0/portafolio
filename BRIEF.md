@@ -3,7 +3,7 @@
 Resumen de marca en una página. El detalle técnico (variables, escalas, reglas) está en `DESIGN.md`.
 
 ## 01 · Qué es la marca
-José Patricio Farías Díaz, Ingeniero Constructor y Dibujante Arquitectónico y Estructural en Santiago de Chile. Más de 13 años entre obra, oficina técnica y coordinación BIM. Hoy es Modelador BIM de Obras Civiles en Constructora Interhaus. Desarrolla objetos paramétricos GDL, aplicaciones a medida (como el cubicador de tabiquería) y lleva los datos y la IA a la gestión de proyectos. El portafolio es su carta de presentación para empleos y asesorías.
+José Patricio Farías Díaz, Ingeniero en Construcción y Dibujante Arquitectónico y Estructural en Santiago de Chile. Más de 13 años entre obra, oficina técnica y coordinación BIM. Hoy es Modelador BIM de Obras Civiles en Constructora Interhaus. Desarrolla objetos paramétricos GDL, aplicaciones a medida (como el cubicador de tabiquería) y lleva los datos y la IA a la gestión de proyectos. El portafolio es su carta de presentación para empleos y asesorías.
 
 ## 02 · Qué tiene que transmitir
 - **Precisión:** alguien que mide, cubica y coordina sin errores.
