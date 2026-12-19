@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portafolio-sigma-six-82.vercel.app/sitemap.xml
