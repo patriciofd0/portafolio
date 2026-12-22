@@ -3,69 +3,44 @@
 Guía de estilo del sitio. El resumen de marca está en `BRIEF.md`. Cualquier cambio (hecho a mano o con IA) debe respetarla.
 
 ## Dirección
-**Lámina de plano sobre papel.** El sitio se lee como un plano de construcción: papel bond, tinta de plotter y rojo de revisión. Una sola dirección; no mezclar con estilos ajenos (neón, degradados, glassmorphism, tarjetas flotantes con sombra).
+**Memoria de obra, sobria.** Fondo claro y frío, texto grafito y un solo azul, tomado del acero de la maqueta del piso 16. El trabajo es lo único que llama la atención. Reemplaza a la "lámina de plano sobre papel" (hasta diciembre de 2026): sin ejes, cajetines, títulos en mayúsculas ni ventanas de software dibujadas.
 
-Firmas propias:
-- Ejes con burbujas (A, B, C / 1, 2, 3) sobre el render de portada.
-- Cajetín con los datos personales.
-- Escala gráfica como indicador de pasos en las secuencias.
-- Trayectoria como cuadro de revisiones.
+- Menú lateral fijo en computador; barra superior con menú a pantalla completa desde 1100 px hacia abajo.
+- Portada: la maqueta isométrica al centro y el texto en las esquinas que deja libres.
+- Orden: perfil, proyectos, procesos, áreas, trayectoria, formación, contacto.
+- Los procesos (secuencia, cenefa, GDL) se recorren con botones, sin fijar el scroll.
 - Modo **Rayos X** (tecla X o botón en Proyectos): ficha técnica sobre cada proyecto.
 
 ## Colores
 | Uso | Variable | Valor |
 |---|---|---|
-| Papel (fondo) | `--bg` | `#F1EEE7` |
-| Papel 2 (bandas) | `--bg2` | `#E8E4DB` |
-| Tinta (texto, botones) | `--ink` | `#1A2027` |
-| Texto secundario | `--soft` | `#545A61` |
-| Línea fina | `--line` | `rgba(26,32,39,.16)` |
-| Línea media | `--line2` | `rgba(26,32,39,.55)` |
-| Rojo de revisión (acento) | `--acc` | `#A8321A` |
-| Pantalla (código) | `--scr` | `#16191C` |
+| Fondo | `--bg` | `#FBFCFC` |
+| Base de imágenes, portada y contacto | `--plate` | `#E9ECED` |
+| Texto y botones | `--ink` | `#1C2226` |
+| Texto secundario | `--soft` | `#566067` |
+| Línea fina / media | `--line` / `--line2` | `#D8DDDF` / `#8E989E` |
+| Azul acero (acento) | `--acc` | `#2F5D7C` |
 
-Reglas: el rojo se usa poco (subrayados activos, marcas, rayos X). Nada de morados ni degradados de color. Texto secundario solo sobre papel o tinta, nunca gris sobre color.
+El azul solo marca estado activo, foco y diferencias de medida. Sin degradados, sombras ni otros acentos.
 
 ## Tipografía
-- **Barlow Condensed** 600 / 300, mayúsculas: títulos y rotulación técnica (`--disp`). El contraste se hace con peso (600 + 300), no con otra familia.
-- **Barlow** 400 / 500 / 600: texto (`--sans`), 17 px base, interlineado 1.6.
-- **IBM Plex Mono**: solo código, medidas y números (`--mono`).
-- No agregar más familias.
+- **Archivo** 400 / 500 / 600 para todo. Títulos en 500, sin mayúsculas sostenidas.
+- **IBM Plex Mono** solo para código.
+- h1 `clamp(40px,5vw,72px)`, h2 `clamp(32px,3.2vw,46px)`, cuerpo 17 px, mínimo 12 px.
 
-## Forma
-- Esquinas casi rectas: radio 2–3 px. Sin botones tipo píldora.
-- Bordes de 1–1,25 px en tinta, como líneas de plano. Sombras solo en ventanas de software y diálogos.
-- Botón principal: fondo tinta, texto papel, alto mínimo 46 px.
-- Áreas táctiles de al menos 44 px de alto.
-
-## Espaciado
-Escala de 8 (variables en `:root`): `--sp-1` 8 · `--sp-2` 16 · `--sp-3` 24 · `--sp-4` 32 · `--sp-5` 40 · `--sp-6` 48 · `--sp-8` 64 · `--sp-9` 72 · `--sp-12` 96 · `--sp-15` 120. `--sp-h` (4 px) solo para ajustes finos dentro de etiquetas.
-- Todo `padding`, `margin` y `gap` usa estas variables o un `clamp()` con extremos múltiplos de 8.
-- No usar valores sueltos como 13, 15 o 19 px. Excepción: líneas de 1–2 px.
-
-## Jerarquía tipográfica
-- Títulos de sección: Barlow Condensed 600, `clamp(46px, 6vw, 88px)`, con la segunda parte en 300.
-- Cuerpo 17 px. Bajo el cuerpo solo tres tamaños: `--fs-md` 16 (texto secundario), `--fs-sm` 14 (etiquetas, metadatos), `--fs-xs` 12 (rótulos en mayúsculas).
-
-## Grid
-- Contenido en `.wrap` de 1280 px, 12 columnas.
-- Proyectos: 12 columnas; tarjeta de 4, destacada de 8. Tableta: 6 y 12. Móvil: 1 columna.
-- Áreas: 5 + 7 columnas. Perfil, formación y herramientas: 6 + 6.
-
-## Contraste
-Todo texto cumple WCAG AA (4,5:1, o 3:1 en títulos grandes). Verificado en escritorio y móvil.
+## Forma y espacio
+- Radio 2 px. Líneas de 1 px solo para separar filas y secciones.
+- Escala de 8 en `--sp-*`. Contenido de hasta 1240 px. Áreas táctiles de 44 px.
+- Proyectos: 3 columnas iguales en 4:3; 2 bajo 900 px; 1 bajo 560 px.
 
 ## Movimiento
-- Curvas: `--ease-out` `cubic-bezier(.23,1,.32,1)` y `--ease-io` `cubic-bezier(.77,0,.175,1)`.
-- Scroll suave con **Lenis** (`js/lenis.min.js`). Los overlays y el diálogo llevan `data-lenis-prevent`.
-- Entradas con **GSAP + ScrollTrigger**: opacidad y 18 px de desplazamiento, 0,6 s, escalonado 0,07 s, una sola vez. Se mueve con `translate` (variable `--ry`) para no chocar con los hover.
-- Un momento propio por sección (el plotter dibuja la portada, secuencias por scroll). No animar todo.
-- Con `prefers-reduced-motion` no se activa Lenis ni GSAP.
+La portada aparece una vez. Lo demás solo responde a clic o puntero. Sin animaciones por scroll, salvo las maquetas de La Gloria y Panimávida, que se abren aparte. Se respeta `prefers-reduced-motion`.
 
 ## Imágenes
 - `.avif` con respaldo `.webp`; las grandes con versión `-sm` (960 px).
-- Fotos y renders reales de los proyectos, nunca relleno.
+- En la grilla van levemente desaturadas y recuperan el color al pasar el puntero; en la ficha se ven a todo color.
+- Nunca publicar viñetas con RUT, nombres o direcciones de terceros.
 
 ## Antes de publicar
-- Revisar en móvil (390 px y 320 px): sin scroll horizontal, textos legibles, botones de 44 px.
+- Revisar a 1440, 1024, 768, 390 y 320 px: sin scroll horizontal y con textos legibles.
 - Revisar que los textos hablen al visitante (no notas internas).

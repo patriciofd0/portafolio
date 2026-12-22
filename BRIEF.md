@@ -7,19 +7,19 @@ José Patricio Farías Díaz, Ingeniero en Construcción y Dibujante Arquitectó
 
 ## 02 · Qué tiene que transmitir
 - **Precisión:** alguien que mide, cubica y coordina sin errores.
-- **Oficio técnico:** el sitio se lee como un plano de construcción, no como una plantilla.
+- **Oficio técnico:** el trabajo real se ve en cada pantalla, con sus medidas y su código.
 - **Puente entre obra y digital:** sabe de terreno y también programa.
 - **Confianza sobria:** claro, ordenado, sin adornos.
 
 ## 03 · Tres colores
 | Color | Hex | Rol |
 |---|---|---|
-| Papel | `#F1EEE7` | Fondo, como papel bond de plotter |
-| Tinta | `#1A2027` | Texto, líneas y botones |
-| Rojo de revisión | `#A8321A` | Acento escaso: marcas, estado activo, rayos X |
+| Blanco frío | `#FBFCFC` | Fondo |
+| Grafito | `#1C2226` | Texto y botones |
+| Azul acero | `#2F5D7C` | Acento escaso, tomado de la estructura de la maqueta |
 
 ## 04 · Una tipografía
-**Barlow** (familia completa, incluida su versión Condensed). La condensada en mayúsculas recuerda la rotulación técnica de las láminas y los cajetines; la normal se lee bien en párrafos largos. Una sola familia da unidad. IBM Plex Mono se usa solo como apoyo para código y medidas.
+**Archivo**, en pesos 400 a 600 y sin mayúsculas sostenidas. IBM Plex Mono se usa solo para código.
 
 ## 05 · Cinco referencias
 Propuestas a partir de lo que ya usa el sitio. Confírmalas o cámbialas por las tuyas.
