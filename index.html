@@ -86,13 +86,15 @@ header nav a[aria-current] span{background-size:100% 1.5px}
 /* portada: la maqueta ocupa el centro y el texto las esquinas que deja libres la isométrica */
 .hero{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1100px;background:var(--plate);overflow:hidden;padding:var(--sp-6) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
 .shot{position:absolute;right:calc(var(--pad)*.5);top:52%;width:min(88%,112vh,1232px);aspect-ratio:4/3;translate:0 -50%}
-.shot img{width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse 9% 13% at 100% 41%,transparent 25%,#000)}
+.shot img{width:100%;height:100%;object-fit:contain;}
 .hero h1,.hero-b{position:relative;z-index:1}
 .hero h1 span{display:block}
 .hero-b{max-width:340px}
 .hero-b p{line-height:1.5;margin:0}
 .acts{display:flex;align-items:center;gap:var(--sp-1) var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-3)}
 @media(prefers-reduced-motion:no-preference){.shot{animation:in 1s var(--ease-out) both}@keyframes in{from{opacity:0}}}
+
+.shot img,.seq-img img{mask-image:linear-gradient(90deg,transparent,#000 2.6%,#000 97.4%,transparent),radial-gradient(ellipse 9% 13% at 100% 41%,transparent 25%,#000);mask-composite:intersect}
 
 /* perfil */
 .profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-8)}
