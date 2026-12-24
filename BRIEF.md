@@ -14,17 +14,17 @@ José Patricio Farías Díaz, Ingeniero en Construcción y Dibujante Arquitectó
 ## 03 · Tres colores
 | Color | Hex | Rol |
 |---|---|---|
-| Blanco frío | `#FBFCFC` | Fondo |
-| Grafito | `#1C2226` | Texto y botones |
-| Azul acero | `#2F5D7C` | Acento escaso, tomado de la estructura de la maqueta |
+| Yeso gris | `#DCDCD8` | La superficie donde se apoya todo |
+| Grafito | `#1B1D1E` | Texto |
+| Azul de la estructura | `#1D5A92` | Lo que se puede tocar, tomado de las piezas de acero de la maqueta |
 
 ## 04 · Una tipografía
-**Archivo**, en pesos 400 a 600 y sin mayúsculas sostenidas. IBM Plex Mono se usa solo para código.
+**Hedvig Letters Sans**, en un solo peso; la jerarquía la da el tamaño. IBM Plex Mono se usa solo para código.
 
 ## 05 · Cinco referencias
 Propuestas a partir de lo que ya usa el sitio. Confírmalas o cámbialas por las tuyas.
 1. **Láminas de construcción**: cajetín, ejes con burbujas y cuadro de revisiones. Gusta el orden y que todo dato tenga su lugar.
 2. **Interfaz de Archicad y GDL**: ventanas de software y código real. Gusta mostrar el trabajo tal como se hace.
 3. **Maquetas isométricas de emplazamiento** (La Gloria, Panimávida): gusta explicar un proyecto armándolo paso a paso.
-4. **Fichas técnicas de catálogos de perfiles de acero**: tablas sobrias con datos exactos, base del modo rayos X.
-5. **Tinta, de Capa Zero**: el modo rayos X que muestra el nombre de cada parte. Gusta la idea de "ver por dentro".
+4. **Fichas técnicas de catálogos de perfiles de acero**: tablas sobrias con datos exactos.
+5. **La maqueta física sobre la mesa del taller**: gusta poder cortarla y "ver por dentro", que es lo que hace la portada.

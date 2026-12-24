@@ -3,46 +3,45 @@
 Guía de estilo del sitio. El resumen de marca está en `BRIEF.md`. Cualquier cambio (hecho a mano o con IA) debe respetarla.
 
 ## Dirección
-**Memoria de obra, sobria.** Fondo claro y frío, texto grafito y un solo azul, tomado del acero de la maqueta del piso 16. El trabajo es lo único que llama la atención. Reemplaza a la "lámina de plano sobre papel" (hasta diciembre de 2026): sin ejes, cajetines, títulos en mayúsculas ni ventanas de software dibujadas.
+**La mesa de la maqueta.** Toda la página es una sola superficie de yeso gris. Encima van los modelos con su sombra, los planos sin su papel y las fotos. Nada más: sin líneas divisorias, tarjetas, menú fijo, etiquetas sobre los títulos, numeración ni eslóganes. Reemplaza a la "memoria de obra" con menú lateral (diciembre de 2026).
 
-- Menú lateral fijo en computador; barra superior con menú a pantalla completa desde 1100 px hacia abajo.
-- Portada: la maqueta isométrica al centro y el texto en las esquinas que deja libres.
-- Orden: perfil, proyectos, procesos, áreas, trayectoria, formación, contacto.
-- Los procesos (secuencia, cenefa, GDL) se recorren con botones, sin fijar el scroll.
-- Modo **Rayos X** (tecla X o botón en Proyectos): ficha técnica sobre cada proyecto.
+- El trabajo manda desde la primera pantalla y va grande. El texto ocupa el espacio que la imagen deja libre.
+- Los títulos nombran cosas ("Piso 16", "La cenefa curva"). Los datos van antes que los adjetivos.
+- Cada proyecto tiene su propia composición sobre las 12 columnas. No repetir la misma dos veces seguidas.
+
+## La maqueta de portada
+Son 16 renders del modelo IFC del piso 16, cortado cada 20 cm (de 0,20 a 3,20 m). La regla de la derecha mueve el corte; con mouse también se arrastra la maqueta, y con teclado se usan las flechas. Al entrar, el corte sube una sola vez hasta la estructura. Es el único momento animado de la página.
+
+- Se carga primero el corte a 1,20 m; los demás se piden cuando la página ya está lista.
+- Hormigón y yeso en gris, madera en puertas y pilares, vidrio verdoso, cortes en grafito y estructura CNF en azul.
+- Las cuatro etapas y la cenefa curva salen de los modelos IFC, con la misma luz y la misma superficie.
 
 ## Colores
 | Uso | Variable | Valor |
 |---|---|---|
-| Fondo | `--bg` | `#FBFCFC` |
-| Base de imágenes, portada y contacto | `--plate` | `#E9ECED` |
-| Texto y botones | `--ink` | `#1C2226` |
-| Texto secundario | `--soft` | `#566067` |
-| Línea fina / media | `--line` / `--line2` | `#D8DDDF` / `#8E989E` |
-| Azul acero (acento) | `--acc` | `#2F5D7C` |
+| Superficie | `--mesa` | `#DCDCD8` |
+| Texto | `--tinta` | `#1B1D1E` |
+| Texto secundario | `--gris` | `#54585A` |
+| Azul de la estructura | `--azul` | `#1D5A92` |
 
-El azul solo marca estado activo, foco y diferencias de medida. Sin degradados, sombras ni otros acentos.
+El azul marca lo que se puede tocar y las medidas que cambiaron. El resto del color lo ponen los proyectos.
 
 ## Tipografía
-- **Archivo** 400 / 500 / 600 para todo. Títulos en 500, sin mayúsculas sostenidas.
+- **Hedvig Letters Sans** para todo, en su único peso. La jerarquía sale del tamaño, nunca de la negrita.
 - **IBM Plex Mono** solo para código.
-- Las fuentes se sirven desde `fonts/`, recortadas a los caracteres del español. Si aparece un carácter nuevo que no se ve bien, hay que volver a recortarlas.
-- h1 `clamp(40px,5vw,72px)`, h2 `clamp(32px,3.2vw,46px)`, cuerpo 17 px, mínimo 12 px.
-
-## Forma y espacio
-- Radio 2 px. Líneas de 1 px solo para separar filas y secciones.
-- Escala de 8 en `--sp-*`. Contenido de hasta 1240 px. Áreas táctiles de 44 px.
-- Proyectos: 3 columnas iguales en 4:3; 2 bajo 900 px; 1 bajo 560 px.
-
-## Movimiento
-La portada aparece una vez. Lo demás solo responde a clic o puntero. Sin animaciones por scroll, salvo las maquetas de La Gloria y Panimávida, que se abren aparte. Se respeta `prefers-reduced-motion`.
+- Títulos: `--g1` (nombre), `--g2` (secciones), `--g3` (proyectos). Cuerpo de 16,5 a 20 px según el ancho.
 
 ## Imágenes
-- `.avif` con respaldo `.webp`. Cada imagen de `img/full/` lleva versión `-th` (720 px) para la grilla; las grandes, también `-sm` (960 px). La maqueta de portada tiene además `-md` (1400 px).
-- Las fotos muy apaisadas se anotan en `ZM` (en `index.html`) para que no pierdan nitidez al recortarse.
-- En la grilla van levemente desaturadas y recuperan el color al pasar el puntero; en la ficha se ven a todo color.
+- `img/corte/`: portada, etapas y cenefa, con transparencia. `img/mesa/`: lo que aparece en la página. `img/gal/`: láminas completas del visor.
+- Los planos se recortan de su marco y viñeta, y el blanco del papel se vuelve transparente. Las fotos y renders van enteros, en su proporción.
+- `.avif` en dos o tres anchos con respaldo `.webp`. La calidad visual pesa más que los kilobytes; la velocidad se cuida con carga diferida.
 - Nunca publicar viñetas con RUT, nombres o direcciones de terceros.
 
+## Forma y movimiento
+- Sin radios, bordes ni sombras dibujadas por CSS: las sombras son las de los modelos.
+- Los enlaces llevan una línea azul fina. Todo lo que se toca mide al menos 44 px.
+- Nada aparece ni se mueve por hacer scroll, salvo las maquetas de La Gloria y Panimávida, que se abren aparte. Se respeta `prefers-reduced-motion`.
+
 ## Antes de publicar
-- Revisar a 1440, 1024, 768, 390 y 320 px: sin scroll horizontal y con textos legibles.
+- Revisar a 1920, 1440, 1024, 768, 390 y 320 px: sin scroll horizontal y con textos legibles.
 - Revisar que los textos hablen al visitante (no notas internas).
