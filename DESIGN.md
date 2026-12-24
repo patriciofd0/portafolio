@@ -26,6 +26,7 @@ El azul solo marca estado activo, foco y diferencias de medida. Sin degradados, 
 ## Tipografía
 - **Archivo** 400 / 500 / 600 para todo. Títulos en 500, sin mayúsculas sostenidas.
 - **IBM Plex Mono** solo para código.
+- Las fuentes se sirven desde `fonts/`, recortadas a los caracteres del español. Si aparece un carácter nuevo que no se ve bien, hay que volver a recortarlas.
 - h1 `clamp(40px,5vw,72px)`, h2 `clamp(32px,3.2vw,46px)`, cuerpo 17 px, mínimo 12 px.
 
 ## Forma y espacio
@@ -37,7 +38,8 @@ El azul solo marca estado activo, foco y diferencias de medida. Sin degradados, 
 La portada aparece una vez. Lo demás solo responde a clic o puntero. Sin animaciones por scroll, salvo las maquetas de La Gloria y Panimávida, que se abren aparte. Se respeta `prefers-reduced-motion`.
 
 ## Imágenes
-- `.avif` con respaldo `.webp`; las grandes con versión `-sm` (960 px).
+- `.avif` con respaldo `.webp`. Cada imagen de `img/full/` lleva versión `-th` (720 px) para la grilla; las grandes, también `-sm` (960 px). La maqueta de portada tiene además `-md` (1400 px).
+- Las fotos muy apaisadas se anotan en `ZM` (en `index.html`) para que no pierdan nitidez al recortarse.
 - En la grilla van levemente desaturadas y recuperan el color al pasar el puntero; en la ficha se ven a todo color.
 - Nunca publicar viñetas con RUT, nombres o direcciones de terceros.
 

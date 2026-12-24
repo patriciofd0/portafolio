@@ -8,5 +8,7 @@ Sitio estático (un solo `index.html`, sin build). Sin librerías externas de Ja
 3. Con el dominio listo, cambiar en `index.html` la etiqueta `og:image` a la URL absoluta (ej. `https://dominio/img/og-maqueta.jpg`).
 
 ## Contenido
-- `img/`: imágenes en .avif con respaldo .webp; las grandes tienen versión `-sm` (960 px).
+- `img/`: imágenes en .avif con respaldo .webp; versión `-th` (720 px) para la grilla y `-sm` (960 px) en las grandes.
+- `fonts/`: Archivo e IBM Plex Mono, ambas con licencia OFL.
+- `js/`: maquetas de La Gloria y Panimávida; se descargan solo al abrirlas.
 - `video/`: video de impresión 3D.
